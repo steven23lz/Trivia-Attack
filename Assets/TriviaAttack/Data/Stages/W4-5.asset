@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b02aa1306b1ceb647a3dcb57481a21e3, type: 3}
+  m_Name: W4-5
+  m_EditorClassIdentifier: Assembly-CSharp::TriviaAttack.StageData
+  displayName: 4-5
+  sky: {fileID: 21300000, guid: 4c8a4786a35c69d43975cac44b499b61, type: 3}
+  far: {fileID: 0}
+  ground: {fileID: 0}
+  subjects:
+  - geography
+  - arts
+  difficulties:
+  - medium
+  - hard
+  wave:
+  - {fileID: 11400000, guid: 57db151bb9dad1149b8853b41d9413e3, type: 2}
+  - {fileID: 11400000, guid: a776c53fc5b31cc499be0876842073d2, type: 2}
+  - {fileID: 11400000, guid: 7791c5462d1d2d64f805acf6222d6d75, type: 2}
+  - {fileID: 11400000, guid: a776c53fc5b31cc499be0876842073d2, type: 2}
+  - {fileID: 11400000, guid: 57db151bb9dad1149b8853b41d9413e3, type: 2}

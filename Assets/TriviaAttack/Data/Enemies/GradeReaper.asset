@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0179db0548c5a334e99c4b68fa79171b, type: 3}
+  m_Name: GradeReaper
+  m_EditorClassIdentifier: Assembly-CSharp::TriviaAttack.EnemyData
+  displayName: Grade Reaper
+  maxHealth: 280
+  attackDamage: 20
+  strikeDistance: 0.9
+  restHeight: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  scale: 1
+  bulk: 0.1
+  isBoss: 1
+  arena: {fileID: 21300000, guid: 8a58f577f85c4d3489a615ae099b414b, type: 3}
+  coins: 60
+  castChance: 0.45
+  castProjectile: {fileID: 1339847077, guid: 421177c448d158a46b6666702e8d494d, type: 3}
+  castOrigin: {x: -20, y: 34}
+  dropChance: 1
+  drops:
+  - {fileID: 11400000, guid: 95754d6aa8f15154db9ca4761994f082, type: 2}
+  - {fileID: 11400000, guid: 38eee4b4e41fa37439813f7936903251, type: 2}
+  - {fileID: 11400000, guid: 01d3766d477a9f94faa3fd70d824c750, type: 2}
+  - {fileID: 11400000, guid: 0b3a9f1786d8f7b44b27f46db568deb4, type: 2}
+  - {fileID: 11400000, guid: 56dc925e6aa93604cb16c3bb1fbd2c37, type: 2}
+  - {fileID: 11400000, guid: f17d05f79cb69bd4a9b2beead89d3123, type: 2}
+  - {fileID: 11400000, guid: bb4bb3272b2978c4198baaaacd193e26, type: 2}
+  - {fileID: 11400000, guid: 7e730d86d9ddb6c4bb40215c2485d3dc, type: 2}
+  - {fileID: 11400000, guid: 5e5c66136d0ee7947b43b813270b5793, type: 2}
+  - {fileID: 11400000, guid: cda7a85548661a944a256705457146c4, type: 2}
+  - {fileID: 11400000, guid: 8013e04f2401d1840ba3fef412989e98, type: 2}
+  - {fileID: 11400000, guid: feb5f0402f4db7846a5758d1ff17ff6f, type: 2}
+  - {fileID: 11400000, guid: 8042e3cccb8f130489b733d215395f49, type: 2}
+  - {fileID: 11400000, guid: a9d872993afb5c84891d9a739d9f0f30, type: 2}
+  - {fileID: 11400000, guid: 71600f67fd9423f4ba8ed296974fdb07, type: 2}
+  - {fileID: 11400000, guid: ea4289ef026082743b84ccd7ba6880c9, type: 2}
+  - {fileID: 11400000, guid: 44760f72df1ae934db942bf242bd1be1, type: 2}
+  - {fileID: 11400000, guid: 408715e9422940648bce1a944b90907c, type: 2}
+  minDropTier: 2
+  animationsJson: {fileID: 4900000, guid: f6574fbd8c80d4243909096654413f4f, type: 3}
+  startClip: idle
+  clips:
+  - name: idle
+    frames:
+    - {fileID: -1654032403, guid: 0c397abc621315845a6a8b27c6f3922a, type: 3}
+    - {fileID: 361999573, guid: 0c397abc621315845a6a8b27c6f3922a, type: 3}
+    - {fileID: -1944442856, guid: 0c397abc621315845a6a8b27c6f3922a, type: 3}
+    - {fileID: 366364848, guid: 0c397abc621315845a6a8b27c6f3922a, type: 3}
+    fps: 5
+    loop: 1
+    eventFrame: -1
+  - name: attack
+    frames:
+    - {fileID: -1060226733, guid: f2d3f22f5c82e2240b2a92dee4cc6ff9, type: 3}
+    - {fileID: -853412940, guid: f2d3f22f5c82e2240b2a92dee4cc6ff9, type: 3}
+    - {fileID: -799124097, guid: f2d3f22f5c82e2240b2a92dee4cc6ff9, type: 3}
+    - {fileID: -2109977223, guid: f2d3f22f5c82e2240b2a92dee4cc6ff9, type: 3}
+    - {fileID: 2009680238, guid: f2d3f22f5c82e2240b2a92dee4cc6ff9, type: 3}
+    - {fileID: -2145920675, guid: f2d3f22f5c82e2240b2a92dee4cc6ff9, type: 3}
+    fps: 10
+    loop: 0
+    eventFrame: 3
+  - name: cast
+    frames:
+    - {fileID: -1235382257, guid: 51e8d1b88251df143bfb7e65574fa497, type: 3}
+    - {fileID: 1781428158, guid: 51e8d1b88251df143bfb7e65574fa497, type: 3}
+    - {fileID: 1739022458, guid: 51e8d1b88251df143bfb7e65574fa497, type: 3}
+    - {fileID: -464287370, guid: 51e8d1b88251df143bfb7e65574fa497, type: 3}
+    fps: 8
+    loop: 0
+    eventFrame: 3
+  - name: hurt
+    frames:
+    - {fileID: 1180483813, guid: ff27ac7ae41407b419345fe5d6a04e74, type: 3}
+    - {fileID: 198464051, guid: ff27ac7ae41407b419345fe5d6a04e74, type: 3}
+    fps: 10
+    loop: 0
+    eventFrame: -1
+  - name: death
+    frames:
+    - {fileID: 209359859, guid: 87de663730493394abbace55bc246213, type: 3}
+    - {fileID: 2021291120, guid: 87de663730493394abbace55bc246213, type: 3}
+    - {fileID: -592940816, guid: 87de663730493394abbace55bc246213, type: 3}
+    - {fileID: 1173562809, guid: 87de663730493394abbace55bc246213, type: 3}
+    - {fileID: 1384152563, guid: 87de663730493394abbace55bc246213, type: 3}
+    - {fileID: -290262662, guid: 87de663730493394abbace55bc246213, type: 3}
+    fps: 7
+    loop: 0
+    eventFrame: -1

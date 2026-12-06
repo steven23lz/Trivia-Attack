@@ -1,0 +1,44 @@
+{
+  "character": "boss_professor_blot_battle",
+  "frameWidth": 80,
+  "frameHeight": 80,
+  "pivot": "bottom-center (0.5, 0)",
+  "pixelsPerUnit": 64,
+  "animations": [
+    {
+      "name": "idle",
+      "strip": "strips/boss_professor_blot_battle_idle.png",
+      "frames": 4,
+      "fps": 5,
+      "loop": true
+    },
+    {
+      "name": "attack",
+      "strip": "strips/boss_professor_blot_battle_attack.png",
+      "frames": 6,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "name": "cast",
+      "strip": "strips/boss_professor_blot_battle_cast.png",
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    {
+      "name": "hurt",
+      "strip": "strips/boss_professor_blot_battle_hurt.png",
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "name": "death",
+      "strip": "strips/boss_professor_blot_battle_death.png",
+      "frames": 6,
+      "fps": 7,
+      "loop": false
+    }
+  ]
+}

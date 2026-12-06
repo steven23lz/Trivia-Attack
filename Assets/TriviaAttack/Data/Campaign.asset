@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17af08d76b630ee47b3a4b48982d9429, type: 3}
+  m_Name: Campaign
+  m_EditorClassIdentifier: Assembly-CSharp::TriviaAttack.CampaignData
+  worlds:
+  - displayName: "World 1 \xB7 Meadow School"
+    stages:
+    - {fileID: 11400000, guid: 724ab1e8fad0543489a6ee5f9ef1f2e1, type: 2}
+    - {fileID: 11400000, guid: 8bcdf89e5ed1cbc438fa7c3f8f10577a, type: 2}
+    - {fileID: 11400000, guid: 85ea41b48b667e54589aac48b740d722, type: 2}
+    - {fileID: 11400000, guid: 1fa606a49f34f87499f5b10810ac1446, type: 2}
+    - {fileID: 11400000, guid: 25ab8a6211f59c340890306b37eae5dc, type: 2}
+    - {fileID: 11400000, guid: 0c16b37979baa0c4981efa854728d074, type: 2}
+    graduationTitle: Elementary Graduation
+    award: Elementary Diploma
+    graduateClip: graduate_elementary
+  - displayName: "World 2 \xB7 Science Lab"
+    stages:
+    - {fileID: 11400000, guid: 0397b84438ffc084ea7b3b8865bb3faa, type: 2}
+    - {fileID: 11400000, guid: 4ff87671966eb554db37d6e72cebedca, type: 2}
+    - {fileID: 11400000, guid: 4eb150cddb75d63408be33f02931d752, type: 2}
+    - {fileID: 11400000, guid: 593f7e6e87129384e82db41f44637620, type: 2}
+    - {fileID: 11400000, guid: c2daf2361a765124dba00e77fe502e8e, type: 2}
+    - {fileID: 11400000, guid: 4318e59faf2b22b4dabe8e8fb7e0543b, type: 2}
+    graduationTitle: Junior High Moving-Up
+    award: Junior High Certificate
+    graduateClip: graduate_juniorhigh
+  - displayName: "World 3 \xB7 History Halls"
+    stages:
+    - {fileID: 11400000, guid: 357ae207db1c03840bc6ff0fb9066e54, type: 2}
+    - {fileID: 11400000, guid: a0603aa6f470c6844a6337e181811ef6, type: 2}
+    - {fileID: 11400000, guid: 6d3f623616bceb34eb1f8203586c41e6, type: 2}
+    - {fileID: 11400000, guid: 5d512227527d3054f8ed4283cbfb693a, type: 2}
+    - {fileID: 11400000, guid: adf3cad1ce2f3cf489020ad7160541cd, type: 2}
+    - {fileID: 11400000, guid: 3db00cf6c122aa445ae7c4cf4353883f, type: 2}
+    graduationTitle: Senior High Graduation
+    award: Senior High Diploma
+    graduateClip: graduate
+  - displayName: "World 4 \xB7 Globe Garden"
+    stages:
+    - {fileID: 11400000, guid: 7107de143a5acaf4c90dad775fee50b6, type: 2}
+    - {fileID: 11400000, guid: f673a9d1dac8ea0469ef12eddb359aaa, type: 2}
+    - {fileID: 11400000, guid: e4459adc5d21613409a01f174665f2b4, type: 2}
+    - {fileID: 11400000, guid: 921175c4b22fe1d4e90abe8038134af0, type: 2}
+    - {fileID: 11400000, guid: aa51b6deca7ff0c4cb5a5b252dbb31c7, type: 2}
+    - {fileID: 11400000, guid: 88a86f0f067900149bfec1cbe5820336, type: 2}
+    graduationTitle: College Graduation
+    award: Bachelor's Degree
+    graduateClip: graduate_college
+  - displayName: "World 5 \xB7 Inkwell Library"
+    stages:
+    - {fileID: 11400000, guid: 5d0e5a3db11068a4e98f7a8f78305702, type: 2}
+    - {fileID: 11400000, guid: 3a01d0257b6e4d0419a16e21edd0a14b, type: 2}
+    - {fileID: 11400000, guid: abb11bcc4e6796c4988280ef50c685d7, type: 2}
+    - {fileID: 11400000, guid: 89d91221cb73f6f44a318aa67b3ad6c5, type: 2}
+    - {fileID: 11400000, guid: d424ed5ec302c6e4ab02261eff46e8c6, type: 2}
+    - {fileID: 11400000, guid: fe7f17b1735408541affff93bb41e3f1, type: 2}
+    graduationTitle: Doctorate Graduation
+    award: Doctorate (PhD)
+    graduateClip: graduate_doctorate
+  powerUps:
+  - {fileID: 11400000, guid: 95754d6aa8f15154db9ca4761994f082, type: 2}
+  - {fileID: 11400000, guid: f17d05f79cb69bd4a9b2beead89d3123, type: 2}
+  - {fileID: 11400000, guid: 5e5c66136d0ee7947b43b813270b5793, type: 2}
+  - {fileID: 11400000, guid: 56dc925e6aa93604cb16c3bb1fbd2c37, type: 2}
+  - {fileID: 11400000, guid: 38eee4b4e41fa37439813f7936903251, type: 2}
+  - {fileID: 11400000, guid: 7e730d86d9ddb6c4bb40215c2485d3dc, type: 2}
+  - {fileID: 11400000, guid: 0b3a9f1786d8f7b44b27f46db568deb4, type: 2}
+  - {fileID: 11400000, guid: 01d3766d477a9f94faa3fd70d824c750, type: 2}
+  - {fileID: 11400000, guid: 8042e3cccb8f130489b733d215395f49, type: 2}
+  - {fileID: 11400000, guid: 71600f67fd9423f4ba8ed296974fdb07, type: 2}
+  - {fileID: 11400000, guid: bb4bb3272b2978c4198baaaacd193e26, type: 2}
+  - {fileID: 11400000, guid: cda7a85548661a944a256705457146c4, type: 2}
+  - {fileID: 11400000, guid: 8013e04f2401d1840ba3fef412989e98, type: 2}
+  - {fileID: 11400000, guid: feb5f0402f4db7846a5758d1ff17ff6f, type: 2}
+  - {fileID: 11400000, guid: a9d872993afb5c84891d9a739d9f0f30, type: 2}
+  - {fileID: 11400000, guid: ea4289ef026082743b84ccd7ba6880c9, type: 2}
+  - {fileID: 11400000, guid: 44760f72df1ae934db942bf242bd1be1, type: 2}
+  - {fileID: 11400000, guid: 408715e9422940648bce1a944b90907c, type: 2}
+  startingCoins: 20
+  startingPowerUps:
+  - {fileID: 11400000, guid: 95754d6aa8f15154db9ca4761994f082, type: 2}

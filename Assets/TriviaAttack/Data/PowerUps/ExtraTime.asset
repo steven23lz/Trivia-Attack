@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9ca04aec3b7a124d8cadf4b02ed38c7, type: 3}
+  m_Name: ExtraTime
+  m_EditorClassIdentifier: Assembly-CSharp::TriviaAttack.PowerUpData
+  displayName: Extra Time
+  icon: {fileID: 21300000, guid: e5d14eee2d8a3834e95078015d30812a, type: 3}
+  effect: 7
+  tier: 0
+  value: 10
+  description: Adds 10 seconds to the timer.

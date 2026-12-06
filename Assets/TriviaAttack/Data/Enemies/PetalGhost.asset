@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0179db0548c5a334e99c4b68fa79171b, type: 3}
+  m_Name: PetalGhost
+  m_EditorClassIdentifier: Assembly-CSharp::TriviaAttack.EnemyData
+  displayName: Petal Ghost
+  maxHealth: 60
+  attackDamage: 11
+  strikeDistance: 0.6
+  restHeight: 4
+  tint: {r: 1, g: 0.72, b: 0.86, a: 1}
+  scale: 1
+  bulk: 0
+  isBoss: 0
+  arena: {fileID: 0}
+  coins: 9
+  castChance: 0
+  castProjectile: {fileID: 0}
+  castOrigin: {x: 0, y: 0}
+  dropChance: 0.5
+  drops:
+  - {fileID: 11400000, guid: 95754d6aa8f15154db9ca4761994f082, type: 2}
+  - {fileID: 11400000, guid: 38eee4b4e41fa37439813f7936903251, type: 2}
+  - {fileID: 11400000, guid: 01d3766d477a9f94faa3fd70d824c750, type: 2}
+  - {fileID: 11400000, guid: 0b3a9f1786d8f7b44b27f46db568deb4, type: 2}
+  - {fileID: 11400000, guid: 56dc925e6aa93604cb16c3bb1fbd2c37, type: 2}
+  - {fileID: 11400000, guid: f17d05f79cb69bd4a9b2beead89d3123, type: 2}
+  - {fileID: 11400000, guid: bb4bb3272b2978c4198baaaacd193e26, type: 2}
+  - {fileID: 11400000, guid: 7e730d86d9ddb6c4bb40215c2485d3dc, type: 2}
+  - {fileID: 11400000, guid: 5e5c66136d0ee7947b43b813270b5793, type: 2}
+  - {fileID: 11400000, guid: cda7a85548661a944a256705457146c4, type: 2}
+  - {fileID: 11400000, guid: 8013e04f2401d1840ba3fef412989e98, type: 2}
+  - {fileID: 11400000, guid: feb5f0402f4db7846a5758d1ff17ff6f, type: 2}
+  - {fileID: 11400000, guid: 8042e3cccb8f130489b733d215395f49, type: 2}
+  - {fileID: 11400000, guid: a9d872993afb5c84891d9a739d9f0f30, type: 2}
+  - {fileID: 11400000, guid: 71600f67fd9423f4ba8ed296974fdb07, type: 2}
+  - {fileID: 11400000, guid: ea4289ef026082743b84ccd7ba6880c9, type: 2}
+  - {fileID: 11400000, guid: 44760f72df1ae934db942bf242bd1be1, type: 2}
+  - {fileID: 11400000, guid: 408715e9422940648bce1a944b90907c, type: 2}
+  minDropTier: 0
+  animationsJson: {fileID: 4900000, guid: 9ea1997a86b5ec84bb4921bc25cf9cd7, type: 3}
+  startClip: fly
+  clips:
+  - name: fly
+    frames:
+    - {fileID: 7357035718606655188, guid: d7716234b46b23540b881f2a391fa85a, type: 3}
+    - {fileID: 4693707307073799995, guid: d7716234b46b23540b881f2a391fa85a, type: 3}
+    - {fileID: 1108679296852839018, guid: d7716234b46b23540b881f2a391fa85a, type: 3}
+    - {fileID: 781788239369564051, guid: d7716234b46b23540b881f2a391fa85a, type: 3}
+    fps: 6
+    loop: 1
+    eventFrame: -1
+  - name: attack
+    frames:
+    - {fileID: -2938743809020259061, guid: c690b71490cec444da9a5fd4428afe38, type: 3}
+    - {fileID: -5430790328335369475, guid: c690b71490cec444da9a5fd4428afe38, type: 3}
+    - {fileID: -3423793523379001674, guid: c690b71490cec444da9a5fd4428afe38, type: 3}
+    - {fileID: -5082147221607101245, guid: c690b71490cec444da9a5fd4428afe38, type: 3}
+    fps: 10
+    loop: 0
+    eventFrame: 2
+  - name: hurt
+    frames:
+    - {fileID: 5268990274283554091, guid: e4ab6a8bdf8805d46a419c3648c84017, type: 3}
+    - {fileID: -5395444088360932185, guid: e4ab6a8bdf8805d46a419c3648c84017, type: 3}
+    fps: 10
+    loop: 0
+    eventFrame: -1
+  - name: death
+    frames:
+    - {fileID: 2532540696002111659, guid: 10e2530b7f3c4934ea78541ceca89913, type: 3}
+    - {fileID: 7291593950735114108, guid: 10e2530b7f3c4934ea78541ceca89913, type: 3}
+    - {fileID: 714293477074851846, guid: 10e2530b7f3c4934ea78541ceca89913, type: 3}
+    - {fileID: 7301607584992188847, guid: 10e2530b7f3c4934ea78541ceca89913, type: 3}
+    fps: 8
+    loop: 0
+    eventFrame: -1

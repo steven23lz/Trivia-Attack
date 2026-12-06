@@ -1,0 +1,44 @@
+{
+  "character": "boss_erlenmayhem",
+  "frameWidth": 80,
+  "frameHeight": 80,
+  "pivot": "bottom-center (0.5, 0)",
+  "pixelsPerUnit": 64,
+  "animations": [
+    {
+      "name": "idle",
+      "strip": "strips/boss_erlenmayhem_idle.png",
+      "frames": 4,
+      "fps": 5,
+      "loop": true
+    },
+    {
+      "name": "attack",
+      "strip": "strips/boss_erlenmayhem_attack.png",
+      "frames": 6,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "name": "cast",
+      "strip": "strips/boss_erlenmayhem_cast.png",
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    {
+      "name": "hurt",
+      "strip": "strips/boss_erlenmayhem_hurt.png",
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "name": "death",
+      "strip": "strips/boss_erlenmayhem_death.png",
+      "frames": 6,
+      "fps": 7,
+      "loop": false
+    }
+  ]
+}

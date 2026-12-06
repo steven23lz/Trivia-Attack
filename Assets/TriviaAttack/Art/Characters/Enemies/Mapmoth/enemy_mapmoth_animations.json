@@ -1,0 +1,37 @@
+{
+  "character": "enemy_mapmoth",
+  "frameWidth": 56,
+  "frameHeight": 56,
+  "pivot": "bottom-center (0.5, 0)",
+  "pixelsPerUnit": 64,
+  "animations": [
+    {
+      "name": "idle",
+      "strip": "strips/enemy_mapmoth_idle.png",
+      "frames": 4,
+      "fps": 7,
+      "loop": true
+    },
+    {
+      "name": "attack",
+      "strip": "strips/enemy_mapmoth_attack.png",
+      "frames": 4,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "name": "hurt",
+      "strip": "strips/enemy_mapmoth_hurt.png",
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "name": "death",
+      "strip": "strips/enemy_mapmoth_death.png",
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    }
+  ]
+}

@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: 37d3867622ab5bc4dbaf70768506ba89
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6511303976805201491
+    second: enemy_grimoire_bat_atlas_0
+  - first:
+      213: -688746778334581145
+    second: enemy_grimoire_bat_atlas_1
+  - first:
+      213: -1528781216137865631
+    second: enemy_grimoire_bat_atlas_2
+  - first:
+      213: -2468722177902022323
+    second: enemy_grimoire_bat_atlas_3
+  - first:
+      213: 708324683155256862
+    second: enemy_grimoire_bat_atlas_4
+  - first:
+      213: 120871054161116491
+    second: enemy_grimoire_bat_atlas_5
+  - first:
+      213: -8279978678014291827
+    second: enemy_grimoire_bat_atlas_6
+  - first:
+      213: 8138977938826478442
+    second: enemy_grimoire_bat_atlas_7
+  - first:
+      213: 8267668141405566885
+    second: enemy_grimoire_bat_atlas_8
+  - first:
+      213: 1647754454905358587
+    second: enemy_grimoire_bat_atlas_9
+  - first:
+      213: 1360982771737653910
+    second: enemy_grimoire_bat_atlas_10
+  - first:
+      213: -7980842898755069916
+    second: enemy_grimoire_bat_atlas_11
+  - first:
+      213: -402679965650619370
+    second: enemy_grimoire_bat_atlas_12
+  - first:
+      213: -925586118893099989
+    second: enemy_grimoire_bat_atlas_13
+  - first:
+      213: 8983920435385415763
+    second: enemy_grimoire_bat_atlas_14
+  - first:
+      213: -4979116402757936051
+    second: enemy_grimoire_bat_atlas_15
+  - first:
+      213: 4598848725186265795
+    second: enemy_grimoire_bat_atlas_16
+  - first:
+      213: 4603909859806767326
+    second: enemy_grimoire_bat_atlas_17
+  - first:
+      213: -6219268223656956535
+    second: enemy_grimoire_bat_atlas_18
+  - first:
+      213: -4465417252764787333
+    second: enemy_grimoire_bat_atlas_19
+  - first:
+      213: -886920146537563874
+    second: enemy_grimoire_bat_atlas_20
+  - first:
+      213: -7794106136623717049
+    second: enemy_grimoire_bat_atlas_21
+  - first:
+      213: 4635527151016724714
+    second: enemy_grimoire_bat_atlas_22
+  - first:
+      213: 381817551665933211
+    second: enemy_grimoire_bat_atlas_23
+  - first:
+      213: 5536625592878894717
+    second: enemy_grimoire_bat_atlas_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_0
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 159
+        width: 37
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 356ff02f77ccc5a50800000000000000
+      internalID: 6511303976805201491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_1
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 160
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e2c2944741176f0800000000000000
+      internalID: -688746778334581145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_2
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 161
+        width: 37
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16610d0759da8cae0800000000000000
+      internalID: -1528781216137865631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_3
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 160
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d41750152465dbdd0800000000000000
+      internalID: -2468722177902022323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_4
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 115
+        width: 37
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e163c15eb8974d900800000000000000
+      internalID: 708324683155256862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_5
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 109
+        width: 36
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4d76e6559b6da100800000000000000
+      internalID: 120871054161116491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_6
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 105
+        width: 30
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d805625f24b971d80800000000000000
+      internalID: -8279978678014291827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_7
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 111
+        width: 37
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a634e7e205573f070800000000000000
+      internalID: 8138977938826478442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_8
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 61
+        width: 37
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a7fa41ee58acb270800000000000000
+      internalID: 8267668141405566885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_9
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 61
+        width: 37
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf883b152fffdd610800000000000000
+      internalID: 1647754454905358587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_10
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 12
+        width: 37
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69279debe9e23e210800000000000000
+      internalID: 1360982771737653910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_11
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 7
+        width: 40
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428518bfaa95e3190800000000000000
+      internalID: -7980842898755069916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_12
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 38
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6147a3964b4696af0800000000000000
+      internalID: -402679965650619370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_13
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 33
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b24285e2458a723f0800000000000000
+      internalID: -925586118893099989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_14
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 3
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3583581890c4dac70800000000000000
+      internalID: 8983920435385415763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_15
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 33
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4cda4e1300a6eab0800000000000000
+      internalID: -4979116402757936051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_16
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 10
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c24c70cc8462df30800000000000000
+      internalID: 4598848725186265795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_17
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 9
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed863bbff9f54ef30800000000000000
+      internalID: 4603909859806767326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_18
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 0
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98d6d0e6088b0b9a0800000000000000
+      internalID: -6219268223656956535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_19
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 3
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7ddd0bdaa6a702c0800000000000000
+      internalID: -4465417252764787333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_20
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 1
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e19bd7963d601b3f0800000000000000
+      internalID: -886920146537563874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_21
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 0
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 745e9d083c5c5d390800000000000000
+      internalID: -7794106136623717049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_22
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 1
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae8c70f3263b45040800000000000000
+      internalID: 4635527151016724714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_23
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9bae005a0d7c4500800000000000000
+      internalID: 381817551665933211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_grimoire_bat_atlas_24
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 0
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7e02e574ab06dc40800000000000000
+      internalID: 5536625592878894717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      enemy_grimoire_bat_atlas_0: 6511303976805201491
+      enemy_grimoire_bat_atlas_1: -688746778334581145
+      enemy_grimoire_bat_atlas_10: 1360982771737653910
+      enemy_grimoire_bat_atlas_11: -7980842898755069916
+      enemy_grimoire_bat_atlas_12: -402679965650619370
+      enemy_grimoire_bat_atlas_13: -925586118893099989
+      enemy_grimoire_bat_atlas_14: 8983920435385415763
+      enemy_grimoire_bat_atlas_15: -4979116402757936051
+      enemy_grimoire_bat_atlas_16: 4598848725186265795
+      enemy_grimoire_bat_atlas_17: 4603909859806767326
+      enemy_grimoire_bat_atlas_18: -6219268223656956535
+      enemy_grimoire_bat_atlas_19: -4465417252764787333
+      enemy_grimoire_bat_atlas_2: -1528781216137865631
+      enemy_grimoire_bat_atlas_20: -886920146537563874
+      enemy_grimoire_bat_atlas_21: -7794106136623717049
+      enemy_grimoire_bat_atlas_22: 4635527151016724714
+      enemy_grimoire_bat_atlas_23: 381817551665933211
+      enemy_grimoire_bat_atlas_24: 5536625592878894717
+      enemy_grimoire_bat_atlas_3: -2468722177902022323
+      enemy_grimoire_bat_atlas_4: 708324683155256862
+      enemy_grimoire_bat_atlas_5: 120871054161116491
+      enemy_grimoire_bat_atlas_6: -8279978678014291827
+      enemy_grimoire_bat_atlas_7: 8138977938826478442
+      enemy_grimoire_bat_atlas_8: 8267668141405566885
+      enemy_grimoire_bat_atlas_9: 1647754454905358587
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

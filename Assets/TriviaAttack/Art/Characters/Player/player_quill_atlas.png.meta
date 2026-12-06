@@ -1,0 +1,1222 @@
+fileFormatVersion: 2
+guid: 03badd2ea89f1444a9032b87c065f8b3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5552827631222463837
+    second: player_quill_atlas_0
+  - first:
+      213: 6947688400047891789
+    second: player_quill_atlas_1
+  - first:
+      213: 8874576185280148550
+    second: player_quill_atlas_2
+  - first:
+      213: -5965765485984603277
+    second: player_quill_atlas_3
+  - first:
+      213: 3999914409650670325
+    second: player_quill_atlas_4
+  - first:
+      213: 3523119607617479848
+    second: player_quill_atlas_5
+  - first:
+      213: -6548290024423048792
+    second: player_quill_atlas_6
+  - first:
+      213: 9198668494347741197
+    second: player_quill_atlas_7
+  - first:
+      213: 8221017805988650848
+    second: player_quill_atlas_8
+  - first:
+      213: -1722104959150687371
+    second: player_quill_atlas_9
+  - first:
+      213: -4514658681782440475
+    second: player_quill_atlas_10
+  - first:
+      213: 70648605847511085
+    second: player_quill_atlas_11
+  - first:
+      213: -1343143258371968369
+    second: player_quill_atlas_12
+  - first:
+      213: -5088619874387123327
+    second: player_quill_atlas_13
+  - first:
+      213: -2141448947598910235
+    second: player_quill_atlas_14
+  - first:
+      213: -3360680429548669206
+    second: player_quill_atlas_15
+  - first:
+      213: 4911880628832942218
+    second: player_quill_atlas_16
+  - first:
+      213: 7291473081859444903
+    second: player_quill_atlas_17
+  - first:
+      213: 7063085993173102623
+    second: player_quill_atlas_18
+  - first:
+      213: -1709534131792290139
+    second: player_quill_atlas_19
+  - first:
+      213: -5291916877442649241
+    second: player_quill_atlas_20
+  - first:
+      213: -1268362122217850687
+    second: player_quill_atlas_21
+  - first:
+      213: -283899898897616842
+    second: player_quill_atlas_22
+  - first:
+      213: 4611811086382716506
+    second: player_quill_atlas_23
+  - first:
+      213: -1801958494207995161
+    second: player_quill_atlas_24
+  - first:
+      213: 4213144476234070154
+    second: player_quill_atlas_25
+  - first:
+      213: -7303845430294466658
+    second: player_quill_atlas_26
+  - first:
+      213: -7081045638207125752
+    second: player_quill_atlas_27
+  - first:
+      213: -6840110664081087784
+    second: player_quill_atlas_28
+  - first:
+      213: -323814034258502047
+    second: player_quill_atlas_29
+  - first:
+      213: -4131172209237553113
+    second: player_quill_atlas_30
+  - first:
+      213: 8047539094279914828
+    second: player_quill_atlas_31
+  - first:
+      213: 7921969348817624991
+    second: player_quill_atlas_32
+  - first:
+      213: 4452685864313093977
+    second: player_quill_atlas_33
+  - first:
+      213: 6329431832383543347
+    second: player_quill_atlas_34
+  - first:
+      213: -2472367414511215326
+    second: player_quill_atlas_35
+  - first:
+      213: -5452946477722135874
+    second: player_quill_atlas_36
+  - first:
+      213: -6225963547033564200
+    second: player_quill_atlas_37
+  - first:
+      213: 5553671100134677445
+    second: player_quill_atlas_38
+  - first:
+      213: -3933848961597819819
+    second: player_quill_atlas_39
+  - first:
+      213: -3085758255798337438
+    second: player_quill_atlas_40
+  - first:
+      213: -1687761153751964376
+    second: player_quill_atlas_41
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: player_quill_atlas_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 518
+        width: 36
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a2e20680b460f2b0800000000000000
+      internalID: -5552827631222463837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 518
+        width: 36
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d45e4f61ac52b6060800000000000000
+      internalID: 6947688400047891789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_2
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 517
+        width: 36
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 644b3cf5504d82b70800000000000000
+      internalID: 8874576185280148550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_3
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 517
+        width: 36
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3732a9206e7553da0800000000000000
+      internalID: -5965765485984603277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_4
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 455
+        width: 43
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fac13f86fc828730800000000000000
+      internalID: 3999914409650670325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 455
+        width: 44
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4e049ed92a4e030800000000000000
+      internalID: 3523119607617479848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_6
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 457
+        width: 45
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a9b708caeccf15a0800000000000000
+      internalID: -6548290024423048792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_7
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 455
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d08ac2c424c38af70800000000000000
+      internalID: 9198668494347741197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_8
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 455
+        width: 45
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06f5d12432ce61270800000000000000
+      internalID: 8221017805988650848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_9
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 457
+        width: 44
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b72ebe9aad918e0800000000000000
+      internalID: -1722104959150687371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_10
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 387
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ed693e39d5b851c0800000000000000
+      internalID: -4514658681782440475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_11
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 396
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d20ea6f588efaf000800000000000000
+      internalID: 70648605847511085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_12
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 404
+        width: 34
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f823742a2523c5de0800000000000000
+      internalID: -1343143258371968369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_13
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 394
+        width: 41
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 183a9265f279169b0800000000000000
+      internalID: -5088619874387123327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_14
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 325
+        width: 32
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec9bbd278b0842e0800000000000000
+      internalID: -2141448947598910235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_15
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 326
+        width: 29
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae6f42974f67c51d0800000000000000
+      internalID: -3360680429548669206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_16
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 326
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a88b5bc58618a2440800000000000000
+      internalID: 4911880628832942218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_17
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 325
+        width: 45
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a01e85d224803560800000000000000
+      internalID: 7291473081859444903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_18
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 325
+        width: 40
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f10be19f94f150260800000000000000
+      internalID: 7063085993173102623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_19
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 326
+        width: 41
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae5d1fb3c38648e0800000000000000
+      internalID: -1709534131792290139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_20
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 262
+        width: 35
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 763f22343a55f86b0800000000000000
+      internalID: -5291916877442649241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_21
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 262
+        width: 38
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c8f4a2be5fd56ee0800000000000000
+      internalID: -1268362122217850687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_22
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 262
+        width: 39
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 630307ecb826f0cf0800000000000000
+      internalID: -283899898897616842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_23
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 262
+        width: 49
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a56dc07afb1700040800000000000000
+      internalID: 4611811086382716506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_24
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 262
+        width: 49
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e21cb4fb482ef6e0800000000000000
+      internalID: -1801958494207995161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_25
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 262
+        width: 43
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a88b4553498187a30800000000000000
+      internalID: 4213144476234070154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_26
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 198
+        width: 44
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9f20f0574783aa90800000000000000
+      internalID: -7303845430294466658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_27
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 198
+        width: 46
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 807c55052821bbd90800000000000000
+      internalID: -7081045638207125752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_28
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 198
+        width: 39
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d2e51b679b0311a0800000000000000
+      internalID: -6840110664081087784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_29
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 134
+        width: 46
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16e5cbaf9d4918bf0800000000000000
+      internalID: -323814034258502047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_30
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 132
+        width: 46
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7201e6a73c02ba6c0800000000000000
+      internalID: -4131172209237553113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_31
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 133
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c458f962b2a9eaf60800000000000000
+      internalID: 8047539094279914828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_32
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 131
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f9ecd762d70fd60800000000000000
+      internalID: 7921969348817624991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_33
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 131
+        width: 51
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ff8c6c33e1bcd30800000000000000
+      internalID: 4452685864313093977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_34
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 131
+        width: 52
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 338554f77b8a6d750800000000000000
+      internalID: 6329431832383543347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_35
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 68
+        width: 37
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22ddec78fe260bdd0800000000000000
+      internalID: -2472367414511215326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_36
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 73
+        width: 29
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb29728c11e3354b0800000000000000
+      internalID: -5452946477722135874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_37
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 74
+        width: 36
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8db888af32fe899a0800000000000000
+      internalID: -6225963547033564200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_38
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 70
+        width: 29
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb51e2e07a921d40800000000000000
+      internalID: 5553671100134677445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_39
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 118
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5543ceb36392869c0800000000000000
+      internalID: -3933848961597819819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_40
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 6
+        width: 35
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2604964273f2d25d0800000000000000
+      internalID: -3085758255798337438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_quill_atlas_41
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 6
+        width: 35
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82529ec3c2ed398e0800000000000000
+      internalID: -1687761153751964376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      player_quill_atlas_0: -5552827631222463837
+      player_quill_atlas_1: 6947688400047891789
+      player_quill_atlas_10: -4514658681782440475
+      player_quill_atlas_11: 70648605847511085
+      player_quill_atlas_12: -1343143258371968369
+      player_quill_atlas_13: -5088619874387123327
+      player_quill_atlas_14: -2141448947598910235
+      player_quill_atlas_15: -3360680429548669206
+      player_quill_atlas_16: 4911880628832942218
+      player_quill_atlas_17: 7291473081859444903
+      player_quill_atlas_18: 7063085993173102623
+      player_quill_atlas_19: -1709534131792290139
+      player_quill_atlas_2: 8874576185280148550
+      player_quill_atlas_20: -5291916877442649241
+      player_quill_atlas_21: -1268362122217850687
+      player_quill_atlas_22: -283899898897616842
+      player_quill_atlas_23: 4611811086382716506
+      player_quill_atlas_24: -1801958494207995161
+      player_quill_atlas_25: 4213144476234070154
+      player_quill_atlas_26: -7303845430294466658
+      player_quill_atlas_27: -7081045638207125752
+      player_quill_atlas_28: -6840110664081087784
+      player_quill_atlas_29: -323814034258502047
+      player_quill_atlas_3: -5965765485984603277
+      player_quill_atlas_30: -4131172209237553113
+      player_quill_atlas_31: 8047539094279914828
+      player_quill_atlas_32: 7921969348817624991
+      player_quill_atlas_33: 4452685864313093977
+      player_quill_atlas_34: 6329431832383543347
+      player_quill_atlas_35: -2472367414511215326
+      player_quill_atlas_36: -5452946477722135874
+      player_quill_atlas_37: -6225963547033564200
+      player_quill_atlas_38: 5553671100134677445
+      player_quill_atlas_39: -3933848961597819819
+      player_quill_atlas_4: 3999914409650670325
+      player_quill_atlas_40: -3085758255798337438
+      player_quill_atlas_41: -1687761153751964376
+      player_quill_atlas_5: 3523119607617479848
+      player_quill_atlas_6: -6548290024423048792
+      player_quill_atlas_7: 9198668494347741197
+      player_quill_atlas_8: 8221017805988650848
+      player_quill_atlas_9: -1722104959150687371
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

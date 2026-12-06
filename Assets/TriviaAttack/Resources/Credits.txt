@@ -1,0 +1,47 @@
+<size=140%><color=#FFCE3A><b>TRIVIA ATTACK</b></color></size>
+Answer right to attack. Learn your way to graduation!
+
+
+<color=#FFCE3A><b>FOUNDER, GAME DIRECTOR & LEAD DEVELOPER</b></color>
+<size=125%>Steven Floyd F. Sendrijas</size>
+
+
+<color=#FFCE3A><b>DEVELOPMENT TEAM</b></color>
+<size=90%><color=#A8C8FF>Question Research & Fact-Checking</color></size>
+Adryl Louise Augustine P. Diaz
+
+<size=90%><color=#A8C8FF>Playtesting & Quality Assurance</color></size>
+Jedidiah A. Flores
+
+<size=90%><color=#A8C8FF>Creative Direction & Presentation</color></size>
+Kaye Z. Velez
+
+
+<color=#FFCE3A><b>HANDMADE BY UNGGOIS CORPORATION</b></color>
+The game idea, battle rules and design
+Quill, the monsters and the bosses
+Five worlds, five game modes and 18 power-ups
+1,233 quiz questions in six subjects,
+with a focus on Philippine history, geography and arts
+
+
+<color=#FFCE3A><b>ART</b></color>
+Original pixel art made for Trivia Attack
+
+
+<color=#FFCE3A><b>MUSIC AND SOUND</b></color>
+Original chiptune music and sound effects made for Trivia Attack
+[theme]
+[theme]Theme song: "Alabang" by RAPROJECT SIX
+[theme]All rights belong to the song's owners.
+
+
+<color=#FFCE3A><b>TOOLS AND LICENCES</b></color>
+Made with Unity 6 (Unity Personal)
+Lilita One font by Juan Montoreano, SIL Open Font License 1.1
+Liberation Sans font, SIL Open Font License 1.1
+
+
+<size=130%><b>Thank you for playing!</b></size>
+
+<size=85%>© 2026 Unggois Corporation. All rights reserved.</size>

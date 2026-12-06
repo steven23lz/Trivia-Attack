@@ -1,0 +1,134 @@
+{
+  "character": "enemy_popquiz_ghost",
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "pivot": "bottom-center (0.5, 0)",
+  "pixelsPerUnit": 64,
+  "atlas": "enemy_popquiz_ghost_atlas.png",
+  "animations": [
+    {
+      "name": "fly",
+      "strip": "strips/enemy_popquiz_ghost_fly.png",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "atlasRow": 0,
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 144,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "x": 48,
+          "y": 144,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "x": 96,
+          "y": 144,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "x": 144,
+          "y": 144,
+          "w": 48,
+          "h": 48
+        }
+      ]
+    },
+    {
+      "name": "attack",
+      "strip": "strips/enemy_popquiz_ghost_attack.png",
+      "frames": 4,
+      "fps": 10,
+      "loop": false,
+      "atlasRow": 1,
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 96,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "x": 48,
+          "y": 96,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "x": 96,
+          "y": 96,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "x": 144,
+          "y": 96,
+          "w": 48,
+          "h": 48
+        }
+      ]
+    },
+    {
+      "name": "hurt",
+      "strip": "strips/enemy_popquiz_ghost_hurt.png",
+      "frames": 2,
+      "fps": 10,
+      "loop": false,
+      "atlasRow": 2,
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 48,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "x": 48,
+          "y": 48,
+          "w": 48,
+          "h": 48
+        }
+      ]
+    },
+    {
+      "name": "death",
+      "strip": "strips/enemy_popquiz_ghost_death.png",
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "atlasRow": 3,
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "x": 48,
+          "y": 0,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "x": 144,
+          "y": 0,
+          "w": 48,
+          "h": 48
+        }
+      ]
+    }
+  ]
+}

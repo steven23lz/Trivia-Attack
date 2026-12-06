@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0179db0548c5a334e99c4b68fa79171b, type: 3}
+  m_Name: TypoSlime
+  m_EditorClassIdentifier: Assembly-CSharp::TriviaAttack.EnemyData
+  displayName: Typo Slime
+  maxHealth: 40
+  attackDamage: 8
+  strikeDistance: 0.6
+  restHeight: -2
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  scale: 1
+  bulk: 0
+  isBoss: 0
+  arena: {fileID: 0}
+  coins: 5
+  castChance: 0
+  castProjectile: {fileID: 0}
+  castOrigin: {x: 0, y: 0}
+  dropChance: 0.5
+  drops:
+  - {fileID: 11400000, guid: 95754d6aa8f15154db9ca4761994f082, type: 2}
+  - {fileID: 11400000, guid: f17d05f79cb69bd4a9b2beead89d3123, type: 2}
+  - {fileID: 11400000, guid: 5e5c66136d0ee7947b43b813270b5793, type: 2}
+  - {fileID: 11400000, guid: 56dc925e6aa93604cb16c3bb1fbd2c37, type: 2}
+  - {fileID: 11400000, guid: 38eee4b4e41fa37439813f7936903251, type: 2}
+  - {fileID: 11400000, guid: 7e730d86d9ddb6c4bb40215c2485d3dc, type: 2}
+  - {fileID: 11400000, guid: 0b3a9f1786d8f7b44b27f46db568deb4, type: 2}
+  - {fileID: 11400000, guid: 01d3766d477a9f94faa3fd70d824c750, type: 2}
+  - {fileID: 11400000, guid: 8042e3cccb8f130489b733d215395f49, type: 2}
+  - {fileID: 11400000, guid: 71600f67fd9423f4ba8ed296974fdb07, type: 2}
+  - {fileID: 11400000, guid: bb4bb3272b2978c4198baaaacd193e26, type: 2}
+  - {fileID: 11400000, guid: cda7a85548661a944a256705457146c4, type: 2}
+  - {fileID: 11400000, guid: 8013e04f2401d1840ba3fef412989e98, type: 2}
+  - {fileID: 11400000, guid: feb5f0402f4db7846a5758d1ff17ff6f, type: 2}
+  - {fileID: 11400000, guid: a9d872993afb5c84891d9a739d9f0f30, type: 2}
+  - {fileID: 11400000, guid: ea4289ef026082743b84ccd7ba6880c9, type: 2}
+  - {fileID: 11400000, guid: 44760f72df1ae934db942bf242bd1be1, type: 2}
+  - {fileID: 11400000, guid: 408715e9422940648bce1a944b90907c, type: 2}
+  minDropTier: 0
+  animationsJson: {fileID: 4900000, guid: c787aa19260307e42b392e2d459fd926, type: 3}
+  startClip: idle
+  clips:
+  - name: idle
+    frames:
+    - {fileID: 9204326288255701251, guid: fdf759bc771e4ea459c277ec97c13332, type: 3}
+    - {fileID: 1922653481999028124, guid: fdf759bc771e4ea459c277ec97c13332, type: 3}
+    - {fileID: 7212495573207465728, guid: fdf759bc771e4ea459c277ec97c13332, type: 3}
+    - {fileID: 3185046361124027371, guid: fdf759bc771e4ea459c277ec97c13332, type: 3}
+    fps: 6
+    loop: 1
+    eventFrame: -1
+  - name: attack
+    frames:
+    - {fileID: -1648851227543426048, guid: a9f84f0b26f31524f98536e86cb1c248, type: 3}
+    - {fileID: -6169846054796743382, guid: a9f84f0b26f31524f98536e86cb1c248, type: 3}
+    - {fileID: 2978367599961796881, guid: a9f84f0b26f31524f98536e86cb1c248, type: 3}
+    - {fileID: -2554005337722119592, guid: a9f84f0b26f31524f98536e86cb1c248, type: 3}
+    fps: 10
+    loop: 0
+    eventFrame: 2
+  - name: hurt
+    frames:
+    - {fileID: 4741717732682996693, guid: 43c0702ab69cf0d4f82d80ce0bfee3fe, type: 3}
+    - {fileID: -2303078541921598473, guid: 43c0702ab69cf0d4f82d80ce0bfee3fe, type: 3}
+    fps: 10
+    loop: 0
+    eventFrame: -1
+  - name: death
+    frames:
+    - {fileID: 4980777491071154451, guid: ed28b6f569dde6f4990ccde07ed13cf6, type: 3}
+    - {fileID: 8793272243254765993, guid: ed28b6f569dde6f4990ccde07ed13cf6, type: 3}
+    - {fileID: 1897242595, guid: ed28b6f569dde6f4990ccde07ed13cf6, type: 3}
+    - {fileID: -1139268902, guid: ed28b6f569dde6f4990ccde07ed13cf6, type: 3}
+    fps: 8
+    loop: 0
+    eventFrame: -1

@@ -1,0 +1,381 @@
+{
+  "character": "player_quill",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "pivot": "bottom-center (0.5, 0)",
+  "pixelsPerUnit": 64,
+  "atlas": "player_quill_atlas.png",
+  "animations": [
+    {
+      "name": "idle",
+      "strip": "strips/player_quill_idle.png",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "atlasRow": 0,
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 512,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 512,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 128,
+          "y": 512,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 192,
+          "y": 512,
+          "w": 64,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "strip": "strips/player_quill_run.png",
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "atlasRow": 1,
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 448,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 448,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 128,
+          "y": 448,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 192,
+          "y": 448,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 256,
+          "y": 448,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 320,
+          "y": 448,
+          "w": 64,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "name": "jump",
+      "strip": "strips/player_quill_jump.png",
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "atlasRow": 2,
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 384,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 384,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 128,
+          "y": 384,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 192,
+          "y": 384,
+          "w": 64,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "name": "attack",
+      "strip": "strips/player_quill_attack.png",
+      "frames": 6,
+      "fps": 14,
+      "loop": false,
+      "atlasRow": 3,
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 320,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 320,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 128,
+          "y": 320,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 192,
+          "y": 320,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 256,
+          "y": 320,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 320,
+          "y": 320,
+          "w": 64,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "name": "cast",
+      "strip": "strips/player_quill_cast.png",
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "atlasRow": 4,
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 256,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 256,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 128,
+          "y": 256,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 192,
+          "y": 256,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 256,
+          "y": 256,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 320,
+          "y": 256,
+          "w": 64,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "name": "hurt",
+      "strip": "strips/player_quill_hurt.png",
+      "frames": 3,
+      "fps": 10,
+      "loop": false,
+      "atlasRow": 5,
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 192,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 192,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 128,
+          "y": 192,
+          "w": 64,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "name": "death",
+      "strip": "strips/player_quill_death.png",
+      "frames": 6,
+      "fps": 8,
+      "loop": false,
+      "atlasRow": 6,
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 128,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 128,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 128,
+          "y": 128,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 192,
+          "y": 128,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 256,
+          "y": 128,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 320,
+          "y": 128,
+          "w": 64,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "name": "victory",
+      "strip": "strips/player_quill_victory.png",
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "atlasRow": 7,
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 64,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 64,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 128,
+          "y": 64,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 192,
+          "y": 64,
+          "w": 64,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "name": "block",
+      "strip": "strips/player_quill_block.png",
+      "frames": 2,
+      "fps": 8,
+      "loop": false,
+      "atlasRow": 8,
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "name": "graduate",
+      "strip": "strips/player_quill_graduate.png",
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    {
+      "name": "graduate_elementary",
+      "strip": "strips/player_quill_graduate_elementary.png",
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    {
+      "name": "graduate_juniorhigh",
+      "strip": "strips/player_quill_graduate_juniorhigh.png",
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    {
+      "name": "graduate_college",
+      "strip": "strips/player_quill_graduate_college.png",
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    {
+      "name": "graduate_doctorate",
+      "strip": "strips/player_quill_graduate_doctorate.png",
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    }
+  ]
+}
