@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace TriviaAttack
@@ -90,11 +89,16 @@ namespace TriviaAttack
                 return;
             }
             SaveSystem.Delete();
-            SceneManager.LoadScene(SceneNames.MainMenu);
+            BattleSetup.Clear();   // forget the last stage played, which the new game hasn't unlocked
+            SceneFader.Load(SceneNames.MainMenu);
         }
 
-        /// <summary>Hooked to Quit Game (desktop builds).</summary>
-        public void QuitGame() => Application.Quit();
+        /// <summary>Hooked to Quit Game (desktop builds). Saves first, like the exit dialog.</summary>
+        public void QuitGame()
+        {
+            SaveSystem.Save();
+            Application.Quit();
+        }
 
         void Refresh()
         {

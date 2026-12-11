@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace TriviaAttack
@@ -23,14 +24,35 @@ namespace TriviaAttack
         public TMP_Text[] answerLabels = new TMP_Text[4];
         [Tooltip("Overlay on each button that shows the correct or wrong sprite after answering.")]
         public Image[] answerFeedback = new Image[4];
+        [Tooltip("The small 1-4 on each answer button, telling players about the keys. Hidden on phones and tablets.")]
+        public TMP_Text[] keyHints = new TMP_Text[4];
         public Sprite correctSprite;
         public Sprite wrongSprite;
         [Tooltip("Timer bar tint while Time Freeze is on.")]
         public Color frozenTint = new Color32(120, 230, 255, 255);
 
+        /// <summary>
+        /// Keyboard shortcuts for the four answers, top-left to bottom-right: 1-4, or the numpad. No letter keys:
+        /// some questions have letters as their choices ("Which of these letters is a vowel?"), where A-D would
+        /// pick by position, not by the letter shown.
+        /// </summary>
+        static readonly Key[][] AnswerKeys =
+        {
+            new[] { Key.Digit1, Key.Numpad1 },
+            new[] { Key.Digit2, Key.Numpad2 },
+            new[] { Key.Digit3, Key.Numpad3 },
+            new[] { Key.Digit4, Key.Numpad4 },
+        };
+
         Action<int> onAnswer;
         string shownQuestion;
         bool hintShown;
+
+        /// <summary>
+        /// The choice a Pop-Quiz Ghost is hiding (it can't be picked or read until it comes back), or -1. It may be
+        /// the right answer: waiting for it costs speed bonus, guessing without it is a gamble.
+        /// </summary>
+        public int HiddenChoice { get; private set; } = -1;
 
         void Awake()
         {
@@ -38,6 +60,29 @@ namespace TriviaAttack
             {
                 int index = i;
                 answerButtons[i].onClick.AddListener(() => Choose(index));
+            }
+            if (Application.isMobilePlatform)
+                foreach (var hint in keyHints)
+                    if (hint) hint.gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// Answers from the keyboard. Nothing happens while the game is frozen (the pause menu or a tutorial lesson
+        /// is up) or for a choice that 50/50 or the Answer Key took away.
+        /// </summary>
+        void Update()
+        {
+            var keyboard = Keyboard.current;
+            if (onAnswer == null || keyboard == null || Time.timeScale == 0f || !answersRoot.activeInHierarchy) return;
+            for (int i = 0; i < answerButtons.Length && i < AnswerKeys.Length; i++)
+            {
+                if (!answerButtons[i].interactable || !answerButtons[i].gameObject.activeInHierarchy) continue;
+                foreach (var key in AnswerKeys[i])
+                {
+                    if (!keyboard[key].wasPressedThisFrame) continue;
+                    Choose(i);
+                    return;
+                }
             }
         }
 
@@ -58,9 +103,11 @@ namespace TriviaAttack
             questionText.text = shownQuestion;
             SetTimerFrozen(false);
             answersRoot.SetActive(true);
+            HiddenChoice = -1;
             for (int i = 0; i < answerButtons.Length; i++)
             {
                 answerLabels[i].text = question.choices[i];
+                answerLabels[i].enabled = true;
                 answerFeedback[i].gameObject.SetActive(false);
                 answerButtons[i].interactable = true;
             }
@@ -91,9 +138,10 @@ namespace TriviaAttack
         /// </summary>
         public bool RemoveWrongChoices(int correct, int count = 2)
         {
+            // A hidden choice is still in play (it comes back later), so a wrong one counts as removable.
             var wrong = new List<int>();
             for (int i = 0; i < answerButtons.Length; i++)
-                if (i != correct && answerButtons[i].interactable) wrong.Add(i);
+                if (i != correct && (answerButtons[i].interactable || i == HiddenChoice)) wrong.Add(i);
             // 50/50 needs two wrong choices left; the Answer Key clears whatever is left.
             bool enough = count >= 3 ? wrong.Count > 0 : wrong.Count >= count;
             if (!enough) return false;
@@ -101,9 +149,32 @@ namespace TriviaAttack
             {
                 int pick = UnityEngine.Random.Range(0, wrong.Count);
                 answerButtons[wrong[pick]].interactable = false;
+                if (wrong[pick] == HiddenChoice) EndHiding(enable: false);   // gone for good, so the fog lifts
                 wrong.RemoveAt(pick);
             }
+            // The Answer Key leaves only the right answer: if the ghost hides it, it shows it too.
+            if (count >= 3 && HiddenChoice == correct) ShowHiddenChoice();
             return true;
+        }
+
+        /// <summary>Pop-Quiz Ghost: hides a choice (unreadable and unpickable) until ShowHiddenChoice.</summary>
+        public void HideChoice(int index)
+        {
+            if (index < 0 || index >= answerButtons.Length || !answerButtons[index].interactable) return;
+            HiddenChoice = index;
+            answerButtons[index].interactable = false;
+            answerLabels[index].enabled = false;
+        }
+
+        /// <summary>Brings the hidden choice back (half the question time has passed). Does nothing if none is hidden.</summary>
+        public void ShowHiddenChoice() => EndHiding(enable: true);
+
+        void EndHiding(bool enable)
+        {
+            if (HiddenChoice < 0) return;
+            answerLabels[HiddenChoice].enabled = true;
+            if (enable && onAnswer != null) answerButtons[HiddenChoice].interactable = true;
+            HiddenChoice = -1;
         }
 
         public void SetTimerFrozen(bool frozen) => timerFill.color = frozen ? frozenTint : Color.white;
@@ -132,6 +203,7 @@ namespace TriviaAttack
         public void Reveal(int correct, int chosen, string message)
         {
             onAnswer = null;
+            EndHiding(enable: false);   // the answer is shown, so nothing stays hidden
             questionText.text = message;
             foreach (var button in answerButtons) button.interactable = false;
             Mark(correct, correctSprite);

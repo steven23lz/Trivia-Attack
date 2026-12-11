@@ -42,8 +42,6 @@ namespace TriviaAttack
         /// <summary>Holds the current frame while true, e.g. Quill's slash pose while the Mega Pencil is out.</summary>
         public bool Paused { get; set; }
 
-        public string CurrentClip => current != null ? current.name : null;
-        public bool IsPlaying(string clipName) => current != null && current.name == clipName;
         public bool HasClip(string clipName) => lookup.ContainsKey(clipName);
 
         void Awake()
@@ -52,9 +50,14 @@ namespace TriviaAttack
             foreach (var c in clips) lookup[c.name] = c;
         }
 
+        /// <summary>
+        /// Plays startClip only if nothing has played yet. Start order between objects isn't fixed, and another
+        /// script's Start may already have chosen a clip: the graduation screen picks each world's toga, and this used
+        /// to replace it with the default "graduate" (World 3's) whenever Quill's Start ran second.
+        /// </summary>
         void Start()
         {
-            if (!string.IsNullOrEmpty(startClip)) Play(startClip);
+            if (current == null && !string.IsNullOrEmpty(startClip)) Play(startClip);
         }
 
         /// <summary>Replaces all clips (e.g. with the next enemy's) and plays the new startClip.</summary>

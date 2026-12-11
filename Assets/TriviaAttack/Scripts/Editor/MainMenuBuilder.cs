@@ -52,7 +52,7 @@ namespace TriviaAttack
             Vector2 Cell(int column, int row) => new Vector2(column * (CardSize.x + 4f), (2 - row) * (CardSize.y + 3f));
             ModeCard(cards, Cell(0, 0), "Adventure", "World map, stars, coins and a boss.", "UI/SubjectIcons/subject_geography.png", menu.PlayAdventure);
             ModeCard(cards, Cell(1, 0), "Subject Practice", "Study one subject. No timer, no game over.", "PowerUps/powerup_hint_bulb.png", menu.OpenPractice);
-            ModeCard(cards, Cell(0, 1), "Time Attack", "60 seconds. Score by damage, best per subject.", "PowerUps/powerup_extra_time.png", menu.OpenTimeAttack);
+            ModeCard(cards, Cell(0, 1), "Time Attack", $"{GameRules.TimeAttackSeconds:0} seconds. Score by damage, best per subject.", "PowerUps/powerup_extra_time.png", menu.OpenTimeAttack);
             menu.survivalCaption = ModeCard(cards, Cell(1, 1), "Survival", "Endless waves that get harder. Heal only from drops.", "PowerUps/powerup_extra_life.png", menu.PlaySurvival).description;
             // Locked here; MainMenu unlocks it once the player has graduated.
             (menu.bossRushCard, menu.bossRushCaption, menu.bossRushLock) = ModeCard(cards, Cell(0, 2), "Boss Rush",
@@ -416,7 +416,7 @@ namespace TriviaAttack
             for (int i = 0; i < MainMenu.Subjects.Length; i++)
             {
                 string id = MainMenu.Subjects[i];
-                var button = CreateButton(MainMenu.Title(id), panel.rectTransform, MainMenu.Title(id), out var label, displayLabel: false);
+                var button = CreateButton(GameRules.Title(id), panel.rectTransform, GameRules.Title(id), out var label, displayLabel: false);
                 Place((RectTransform)button.transform, new Vector2(0.5f, 1f),
                     new Vector2((i - (MainMenu.Subjects.Length - 1) / 2f) * 38f, -24f), new Vector2(34f, 42f));
                 var icon = CreateImage("Icon", button.transform, LoadSprite($"UI/SubjectIcons/subject_{id}.png"));
@@ -434,7 +434,7 @@ namespace TriviaAttack
             menu.levelButtons = new Button[MainMenu.Levels.Length];
             for (int i = 0; i < MainMenu.Levels.Length; i++)
             {
-                string levelName = MainMenu.Title(MainMenu.Levels[i]);
+                string levelName = GameRules.Title(MainMenu.Levels[i]);
                 var button = CreateButton(levelName, levelRow, levelName, out _);
                 Place((RectTransform)button.transform, new Vector2(0.5f, 1f),
                     new Vector2((i - (MainMenu.Levels.Length - 1) / 2f) * 56f, -72f), new Vector2(50f, 16f));

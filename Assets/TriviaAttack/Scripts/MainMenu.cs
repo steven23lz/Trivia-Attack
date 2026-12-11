@@ -3,7 +3,6 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace TriviaAttack
@@ -17,7 +16,7 @@ namespace TriviaAttack
     public class MainMenu : MonoBehaviour
     {
         /// <summary>Picker subjects: the question files, then "mixed" for all of them.</summary>
-        public static readonly string[] Subjects = { "math", "science", "english", "history", "geography", "arts", "mixed" };
+        public static readonly string[] Subjects = GameRules.Subjects.Append("mixed").ToArray();
         /// <summary>Practice levels: "adaptive" asks all three, moving with the player's answers (AdaptiveDifficulty).</summary>
         public static readonly string[] Levels = { "adaptive", "easy", "medium", "hard" };
 
@@ -90,7 +89,7 @@ namespace TriviaAttack
             bossRushLock.SetActive(!save.graduated);
             int bossRushBest = save.BestScore(BattleSetup.ScoreKey(GameMode.BossRush, Subjects));
             bossRushCaption.text = !save.graduated ? "Graduate to unlock: every boss, back to back."
-                : bossRushBest > 0 ? $"Every boss, back to back. Best time {BattleManager.Clock(bossRushBest)}."
+                : bossRushBest > 0 ? $"Every boss, back to back. Best time {GameRules.Clock(bossRushBest)}."
                 : "Every boss, back to back. Beat your best time!";
 
             for (int i = 0; i < subjectButtons.Length; i++)
@@ -162,6 +161,7 @@ namespace TriviaAttack
         /// <summary>Back: closes the top panel, or with none open asks whether to leave the game.</summary>
         void Back()
         {
+            if (SceneFader.Busy) return;   // leaving or just arrived: the fade's cover takes no input either
             if (exitDialog.activeSelf) CancelExit();
             else if (credits.IsOpen) credits.Close();
             else if (honours.IsOpen) honours.Close();
@@ -226,12 +226,13 @@ namespace TriviaAttack
             for (int i = 0; i < levelButtons.Length; i++)
                 ((Image)levelButtons[i].targetGraphic).sprite = i == level ? selectedSprite : normalSprite;
 
-            string subjectName = Title(Subjects[subject]);
+            string subjectName = GameRules.Title(Subjects[subject]);
             if (pickerMode == GameMode.TimeAttack)
             {
                 int best = save.BestScore(BattleSetup.ScoreKey(GameMode.TimeAttack, PickedSubjects()));
-                pickerChoice.text = $"{subjectName}: 60 seconds to deal as much damage as you can. Fast answers hit " +
-                    "harder; wrong ones cost 3 s." + (best > 0 ? $" Best: {best}." : "");
+                pickerChoice.text = $"{subjectName}: {GameRules.TimeAttackSeconds:0} seconds to deal as much damage as " +
+                    $"you can. Fast answers hit harder; wrong ones cost {GameRules.WrongAnswerPenalty:0} s." +
+                    (best > 0 ? $" Best: {best}." : "");
                 return;
             }
             string levelText = Levels[level] == "adaptive"
@@ -240,12 +241,10 @@ namespace TriviaAttack
             pickerChoice.text = $"{subjectName}: {levelText}. No timer and no game over.";
         }
 
-        public static string Title(string id) => char.ToUpper(id[0]) + id.Substring(1);
-
         string[] PickedSubjects() => Subjects[subject] == "mixed" ? new string[0] : new[] { Subjects[subject] };
 
         /// <summary>Hooked to the Adventure button.</summary>
-        public void PlayAdventure() => SceneManager.LoadScene(SceneNames.WorldMap);
+        public void PlayAdventure() => SceneFader.Load(SceneNames.WorldMap);
 
         /// <summary>Hooked to the Subject Practice button.</summary>
         public void OpenPractice() => OpenPicker(GameMode.Practice, "Subject Practice");
@@ -272,10 +271,11 @@ namespace TriviaAttack
         /// <summary>Hooked to the ? button: the first stage with Ma'am Tala's lessons, even if the tutorial was done.</summary>
         public void HowToPlay()
         {
+            if (SceneFader.Busy) return;   // a fade already set up the next scene
             BattleSetup.Mode = GameMode.Adventure;
             BattleSetup.Stage = campaign.Stages[0];
             Tutorial.Requested = true;
-            SceneManager.LoadScene(SceneNames.Battle);
+            SceneFader.Load(SceneNames.Battle);
         }
 
         /// <summary>Hooked to the Credits button (top left).</summary>
@@ -287,12 +287,13 @@ namespace TriviaAttack
         /// <summary>Hooked to the picker's Start button: Practice or Time Attack with the picked subject.</summary>
         public void StartPicked()
         {
+            if (SceneFader.Busy) return;   // a fade already set up the next scene
             BattleSetup.Mode = pickerMode;
             BattleSetup.Subjects = PickedSubjects();
             BattleSetup.Difficulties = pickerMode == GameMode.Practice && Levels[level] != "adaptive"
                 ? new[] { Levels[level] }
                 : new string[0];
-            SceneManager.LoadScene(SceneNames.Battle);
+            SceneFader.Load(SceneNames.Battle);
         }
 
         /// <summary>Hooked to the Survival button: every subject, all difficulties by wave.</summary>
@@ -303,10 +304,12 @@ namespace TriviaAttack
 
         static void PlayAllSubjects(GameMode mode)
         {
+
+            if (SceneFader.Busy) return;   // a fade already set up the next scene
             BattleSetup.Mode = mode;
             BattleSetup.Subjects = new string[0];
             BattleSetup.Difficulties = new string[0];
-            SceneManager.LoadScene(SceneNames.Battle);
+            SceneFader.Load(SceneNames.Battle);
         }
     }
 }

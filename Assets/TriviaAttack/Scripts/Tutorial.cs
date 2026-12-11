@@ -75,8 +75,12 @@ namespace TriviaAttack
 
         public void Begin() => Active = true;
 
-        /// <summary>The lesson for this moment, the first time it comes up. hasPowerUps picks the power-up line.</summary>
-        public IEnumerator Teach(Lesson lesson, bool hasPowerUps = false)
+        /// <summary>
+        /// The lesson for this moment, the first time it comes up. hasPowerUps picks the power-up line, and
+        /// holdsHealPotion adds what the Heal Potion does (only when one is in a slot: replayed from the menu's "?",
+        /// the slots can hold anything).
+        /// </summary>
+        public IEnumerator Teach(Lesson lesson, bool hasPowerUps = false, bool holdsHealPotion = false)
         {
             if (!Active || !taught.Add(lesson)) yield break;
             switch (lesson)
@@ -93,7 +97,8 @@ namespace TriviaAttack
                     yield return Say("This bar is your timer. Answer fast for bonus damage, up to ×1.5! If time runs out, " +
                                      "the monster attacks you.", Pose.Point, timer);
                     yield return Say(hasPowerUps
-                        ? "These are your power-ups. Tap one during a question to use it. Your Heal Potion gives back 30 HP."
+                        ? "These are your power-ups. Tap one during a question to use it." +
+                          (holdsHealPotion ? " Your Heal Potion gives back 30 HP." : "")
                         : "Power-ups go in these slots. Monsters sometimes drop them; tap one during a question to use it.",
                         Pose.Point, powerUpSlots);
                     yield return Say("Need a break? Tap II or press Esc to pause. The pause screen shows the last answer " +
@@ -110,8 +115,9 @@ namespace TriviaAttack
                     break;
                 case Lesson.FirstWin:
                     yield return Say("You beat it! Monsters drop coins, and sometimes power-ups.", Pose.Cheer, onTop: true);
-                    yield return Say("Clear the stage to earn up to 3 stars: one for winning, one for getting 80% right, " +
-                                     "and one for keeping half your HP. You can do it!", Pose.Cheer, onTop: true);
+                    yield return Say($"Clear the stage to earn up to {GameRules.StarsPerStage} stars: one for winning, one " +
+                                     $"for getting {GameRules.AccuracyStarPercent}% right, and one for keeping half your HP. " +
+                                     "You can do it!", Pose.Cheer, onTop: true);
                     End();
                     break;
             }
@@ -124,6 +130,9 @@ namespace TriviaAttack
         IEnumerator Say(string text, Pose pose, RectTransform target = null, bool onTop = false)
         {
             if (!Active) yield break;
+            // A pause pressed on the very frame this lesson came up: wait for Resume, or ending the lesson would set
+            // the time scale back to 1 under the open pause screen (the question hidden, its timer running).
+            while (pauseMenu.IsPaused) yield return null;
             speech.text = text;
             portrait.sprite = poses[(int)pose];
             bool pauseWasOn = pauseMenu.enabled;

@@ -274,10 +274,24 @@ namespace TriviaAttack
                 EditorUtility.SetDirty(reaper);
             }
 
-            // World 1, Meadow School: Math and English basics.
-            var meadow = new Backdrop("stage1_meadow/stage1_meadow_sky.png", "stage1_meadow/stage1_meadow_far.png",
-                "stage1_meadow/stage1_meadow_ground.png");
+            // World 1, Meadow School: Math and English basics. One drawn backdrop (Docs/make_meadow_school.py), so no
+            // far or ground layer; it replaced the pack's plain three-layer meadow.
+            var meadow = new Backdrop("stage1_school/stage1_school_sky.png", null, null);
             string[] mathEnglish = { "math", "english" };
+            // Stages made before the new backdrop still show the pack's meadow: swap it in once.
+            var oldMeadowSky = LoadSprite("Backgrounds/stage1_meadow/stage1_meadow_sky.png");
+            StageData MeadowStage(string assetName, string displayName, string[] difficulties, params EnemyData[] wave)
+            {
+                var stage = Stage(assetName, displayName, meadow, mathEnglish, difficulties, wave);
+                if (stage.sky == oldMeadowSky || stage.sky == null)
+                {
+                    stage.sky = LoadSprite("Backgrounds/" + meadow.sky);
+                    stage.far = null;
+                    stage.ground = null;
+                    EditorUtility.SetDirty(stage);
+                }
+                return stage;
+            }
             var world1 = new WorldData
             {
                 displayName = "World 1 · Meadow School",
@@ -286,12 +300,12 @@ namespace TriviaAttack
                 graduateClip = "graduate_elementary",
                 stages = new[]
                 {
-                    Stage("W1-1", "1-1", meadow, mathEnglish, new[] { "easy" }, slime, slime, slime),
-                    Stage("W1-2", "1-2", meadow, mathEnglish, new[] { "easy", "medium" }, slime, slime, slime),
-                    Stage("W1-3", "1-3", meadow, mathEnglish, new[] { "easy", "medium" }, slime, slime, redSlime),
-                    Stage("W1-4", "1-4", meadow, mathEnglish, new[] { "medium" }, slime, redSlime, redSlime, slime),
-                    Stage("W1-5", "1-5", meadow, mathEnglish, new[] { "medium", "hard" }, redSlime, slime, redSlime, slime, redSlime),
-                    Stage("W1-Boss", "1-Boss", meadow, mathEnglish, new[] { "medium", "hard" }, slime, redSlime, bigSlime),
+                    MeadowStage("W1-1", "1-1", new[] { "easy" }, slime, slime, slime),
+                    MeadowStage("W1-2", "1-2", new[] { "easy", "medium" }, slime, slime, slime),
+                    MeadowStage("W1-3", "1-3", new[] { "easy", "medium" }, slime, slime, redSlime),
+                    MeadowStage("W1-4", "1-4", new[] { "medium" }, slime, redSlime, redSlime, slime),
+                    MeadowStage("W1-5", "1-5", new[] { "medium", "hard" }, redSlime, slime, redSlime, slime, redSlime),
+                    MeadowStage("W1-Boss", "1-Boss", new[] { "medium", "hard" }, slime, redSlime, bigSlime),
                 },
             };
             // World 2, Science Lab: Science. One generated backdrop with its own floor, so no far or ground layer.
@@ -535,6 +549,22 @@ namespace TriviaAttack
         }
 
         /// <summary>
+        /// Each normal enemy's trick (EnemyGimmick), by asset name; the tinted variants share their base enemy's. Bosses
+        /// and the rest have none.
+        /// </summary>
+        static readonly Dictionary<string, EnemyGimmick> Gimmicks = new Dictionary<string, EnemyGimmick>
+        {
+            ["PopQuizGhost"] = EnemyGimmick.VanishingChoice,
+            ["PetalGhost"] = EnemyGimmick.VanishingChoice,
+            ["FinalExamPhantom"] = EnemyGimmick.VanishingChoice,
+            ["GrimoireBat"] = EnemyGimmick.SpeedRead,
+            ["ShadowGrimoire"] = EnemyGimmick.SpeedRead,
+            ["RedSlime"] = EnemyGimmick.Regenerate,
+            ["Inkling"] = EnemyGimmick.InkSplat,
+            ["InkSlime"] = EnemyGimmick.InkSplat,
+        };
+
+        /// <summary>
         /// An enemy asset. Existing ones are brought up to date: they drop every power-up (new ones are added), the
         /// old 35% drop chance of normal enemies becomes 50%, and bosses drop Rare or better.
         /// </summary>
@@ -560,6 +590,12 @@ namespace TriviaAttack
             if (enemy.isBoss && enemy.minDropTier < PowerUpTier.Rare)
             {
                 enemy.minDropTier = PowerUpTier.Rare;
+                EditorUtility.SetDirty(enemy);
+            }
+            // The gimmicks came after the enemies, so they are set on the existing assets too.
+            if (Gimmicks.TryGetValue(assetName, out var gimmick) && enemy.gimmick != gimmick)
+            {
+                enemy.gimmick = gimmick;
                 EditorUtility.SetDirty(enemy);
             }
             SpriteAnimatorClipBuilder.Build(enemy);

@@ -4,6 +4,48 @@ using UnityEngine;
 
 namespace TriviaAttack
 {
+    /// <summary>
+    /// A normal enemy's trick, so each kind fights differently. Stored as a number in the assets: only add new ones
+    /// at the end.
+    /// </summary>
+    public enum EnemyGimmick
+    {
+        None,
+        /// <summary>Pop-Quiz Ghosts: one answer hides under a ghostly fog until half the question time has passed.</summary>
+        VanishingChoice,
+        /// <summary>Grimoire Bats: they flip pages fast, so questions against them have a shorter timer.</summary>
+        SpeedRead,
+        /// <summary>Red Slime: a wrong answer or a timeout lets it regrow some HP.</summary>
+        Regenerate,
+        /// <summary>Inklings: an ink blot splats over part of each question for the first seconds.</summary>
+        InkSplat,
+    }
+
+    /// <summary>The numbers and wording of the enemy gimmicks (BattleManager applies them, GimmickEffects shows them).</summary>
+    public static class GimmickRules
+    {
+        /// <summary>SpeedRead: seconds per question (badges' extra seconds still add).</summary>
+        public const float SpeedReadSeconds = 10f;
+        /// <summary>Regenerate: HP the enemy regrows on each miss, before Survival's levels.</summary>
+        public const int RegenerateHealth = 10;
+        /// <summary>InkSplat: seconds the blot covers the question.</summary>
+        public const float InkSeconds = 3f;
+        /// <summary>VanishingChoice: the hidden answer comes back after this share of the question time.</summary>
+        public const float RevealShare = 0.5f;
+        /// <summary>VanishingChoice without a question timer (Practice, Time Attack): seconds until it comes back.</summary>
+        public const float UntimedRevealSeconds = 5f;
+
+        /// <summary>What the enemy's intro line adds, so players learn the trick when it appears.</summary>
+        public static string Warning(EnemyGimmick gimmick, bool timed) => gimmick switch
+        {
+            EnemyGimmick.VanishingChoice => " It hides an answer!",
+            EnemyGimmick.SpeedRead when timed => $" It flips pages fast: {SpeedReadSeconds:0} s per question!",
+            EnemyGimmick.Regenerate => $" It regrows {RegenerateHealth} HP when you miss!",
+            EnemyGimmick.InkSplat => " It splats ink on the questions!",
+            _ => "",
+        };
+    }
+
     /// <summary>One kind of enemy: stats and animation clips. The battle's enemy fighter is set up from it.</summary>
     [CreateAssetMenu(menuName = "TriviaAttack/Enemy Data", fileName = "EnemyData")]
     public class EnemyData : ScriptableObject
@@ -30,6 +72,8 @@ namespace TriviaAttack
         public Sprite arena;
         [Tooltip("Coins dropped when defeated.")]
         public int coins = 5;
+        [Tooltip("Its trick in battle (GimmickRules). Bosses have none.")]
+        public EnemyGimmick gimmick;
 
         [Header("Ranged attack")]
         [Tooltip("Chance that an attack is the \"cast\" clip from where the enemy stands, throwing castProjectile, " +
@@ -53,10 +97,8 @@ namespace TriviaAttack
         public string startClip = "idle";
         public List<SpriteAnimator.Clip> clips = new List<SpriteAnimator.Clip>();
 
-        const float PixelsPerUnit = 64f;
-
         /// <summary>restHeight in world units.</summary>
-        public float RestOffset => restHeight / PixelsPerUnit;
+        public float RestOffset => restHeight / GameRules.PixelsPerUnit;
 
         /// <summary>
         /// Rolls for a drop: null, or a power-up whose tier was picked by PowerUpTiers.DropWeight (from minDropTier

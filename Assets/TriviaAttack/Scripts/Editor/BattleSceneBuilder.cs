@@ -19,6 +19,10 @@ namespace TriviaAttack
     {
         const string ScenePath = "Assets/TriviaAttack/Scenes/Battle.unity";
         static readonly Color HudShade = new Color(0.08f, 0.06f, 0.12f, 0.45f);
+        // Darker, for the small plates that sit on the sky (status line, enemy counter): tier colours and white
+        // 6 px text need more contrast there than the bottom bars do over the floor.
+        static readonly Color PlateShade = new Color(0.08f, 0.06f, 0.12f, 0.7f);
+        static readonly Color KeyHintColour = new Color32(107, 103, 128, 255);
 
         // Greys the menu item out in Play Mode, where scenes can't be created or saved.
         [MenuItem("Tools/TriviaAttack/Build Battle Scene", true)]
@@ -68,6 +72,7 @@ namespace TriviaAttack
             battle.enemySpot = enemySpot;
             battle.backgroundLayers = background;
             battle.comboMeter = CreateComboMeter(screen);
+            battle.enemyCounter = CreateEnemyCounter(screen);
             battle.powerUps = CreatePowerUpSlots(screen);
             battle.questionUI = CreateQuestionPanel(screen, out var pauseButton);
 
@@ -77,6 +82,8 @@ namespace TriviaAttack
             UnityEventTools.AddPersistentListener(battle.nextButton.onClick, battle.Continue);
             battle.nextButton.gameObject.SetActive(false);
 
+            battle.gimmicks = CreateGimmicks(screen, battle.questionUI);
+            battle.feel = CreateFeel(screen, quill, enemy);   // over the HUD, under the result, pause and tutorial screens
             battle.result = CreateResultPanel(screen, battle);
             battle.pauseMenu = CreatePauseMenu(screen, pauseButton, battle);   // its dimmer covers the battle
             battle.tutorial = CreateTutorial(screen, battle, enemyBar, pauseButton);   // last: over everything
@@ -155,6 +162,23 @@ namespace TriviaAttack
             return meter;
         }
 
+        /// <summary>
+        /// "Enemy 1/3" in white on a dark plate under the question panel's right corner, mirroring the power-ups'
+        /// status line on the left, so the stage's goal stays in view. Hidden until BattleManager has a count to show.
+        /// </summary>
+        static TMP_Text CreateEnemyCounter(RectTransform screen)
+        {
+            var plate = CreateImage("Enemy Counter", screen, null);
+            plate.color = PlateShade;
+            plate.raycastTarget = false;
+            Place(plate.rectTransform, new Vector2(1f, 0f), new Vector2(-4f, 78f), new Vector2(50f, 10f));
+            var label = CreateText("Label", plate.rectTransform, 7f, TextAlignmentOptions.Center, Color.white, display: true);
+            label.text = "Enemy 1/3";
+            Stretch(label.rectTransform, 2f, 0f);
+            plate.gameObject.SetActive(false);
+            return label;
+        }
+
         /// <summary>Left of Quill, above the grass: a status line, three 34x34 slots, and their names underneath.</summary>
         static PowerUpManager CreatePowerUpSlots(RectTransform screen)
         {
@@ -164,11 +188,17 @@ namespace TriviaAttack
             manager.screen = screen;
             manager.coinIcon = LoadSprite("UI/Icons/coin.png");
 
-            var status = CreateText("Status", root, 6f, TextAlignmentOptions.Center, Ink);
+            // White on a dark strip (shown only with text), so the tier-coloured names read over the sky.
+            var strip = CreateImage("Status Strip", root, null);
+            strip.color = PlateShade;
+            strip.raycastTarget = false;
+            Band(strip.rectTransform, top: true, sideMargin: 0f, edgeMargin: 0f, height: 10f);
+            manager.statusBacking = strip;
+            var status = CreateText("Status", strip.rectTransform, 6f, TextAlignmentOptions.Center, Color.white);
             status.enableAutoSizing = true;
             status.fontSizeMin = 4f;
             status.fontSizeMax = 6f;
-            Band(status.rectTransform, top: true, sideMargin: 0f, edgeMargin: 0f, height: 10f);
+            Stretch(status.rectTransform, 2f, 0f);
             manager.status = status;
 
             // The slot names sit in white on a dark strip, readable over any backdrop.
@@ -289,6 +319,12 @@ namespace TriviaAttack
             for (int i = 0; i < ui.answerButtons.Length; i++)
             {
                 var button = CreateButton($"Answer {i + 1}", answers, $"Answer {i + 1}", out var label, displayLabel: false);
+                Stretch(label.rectTransform, 11f, 2f);   // room for the key number on the left, still centred
+                // Its keyboard key (1-4), so players find the shortcut; QuestionUI hides these on phones.
+                var key = CreateText("Key", button.transform, 6f, TextAlignmentOptions.Center, KeyHintColour, display: true);
+                key.text = (i + 1).ToString();
+                Place(key.rectTransform, new Vector2(0f, 0.5f), new Vector2(3f, 0f), new Vector2(7f, 12f));
+                ui.keyHints[i] = key;
                 // Drawn over the button but under its label: shows the correct / wrong sprite after answering.
                 var feedback = CreateImage("Feedback", button.transform, ui.correctSprite);
                 feedback.type = Image.Type.Sliced;
@@ -304,11 +340,90 @@ namespace TriviaAttack
             return ui;
         }
 
+        /// <summary>
+        /// The enemy gimmicks' visuals (GimmickEffects): the ghost's fog (moved onto the answer it hides), the ink blot
+        /// on the question text, the winged clock in the gap between the timer bar and the speed bonus, and the
+        /// regrowing bubbles, a sprite in the world over the enemy. Their frames come from Docs/make_gimmick_art.py.
+        /// </summary>
+        static GimmickEffects CreateGimmicks(RectTransform screen, QuestionUI questionUI)
+        {
+            var effects = CreateRect("Gimmicks", screen).gameObject.AddComponent<GimmickEffects>();
+            effects.questionUI = questionUI;
+            effects.fogFrames = Frames("VFX/vfx_ghost_fog_6f.png");
+            effects.fogClearFrames = Frames("VFX/vfx_ghost_fog_clear_5f.png");
+            effects.inkFrames = Frames("VFX/vfx_ink_splat_8f.png");
+            effects.speedFrames = Frames("VFX/vfx_speed_clock.png");
+            effects.regenFrames = Frames("VFX/vfx_regen.png");
+
+            // Reparented onto the hidden answer's button when it is used.
+            effects.fog = CreateImage("Ghost Fog", questionUI.answerButtons[0].transform, effects.fogFrames.FirstOrDefault());
+            effects.fog.raycastTarget = false;
+            Stretch(effects.fog.rectTransform, 0f, 0f);
+
+            effects.questionArea = questionUI.questionText.rectTransform;
+            var inkSize = effects.inkFrames.Length > 0 ? effects.inkFrames[0].rect.size : new Vector2(96f, 28f);
+            effects.ink = CreateImage("Ink Blot", effects.questionArea, effects.inkFrames.FirstOrDefault());
+            effects.ink.raycastTarget = false;
+            Place(effects.ink.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, inkSize);
+
+            // The timer row: its frame ends 42 px from the right, and the right-aligned "×1.5" text reaches about 30 px
+            // from it, which leaves a 12 px gap for the clock.
+            var timer = questionUI.timerFill.transform.parent.parent;
+            effects.speedIcon = CreateImage("Speed Read", timer, effects.speedFrames.FirstOrDefault());
+            effects.speedIcon.raycastTarget = false;
+            Place(effects.speedIcon.rectTransform, new Vector2(1f, 0.5f), new Vector2(-31f, 0f), new Vector2(12f, 12f));
+
+            effects.regen = new GameObject("Regen").AddComponent<SpriteRenderer>();
+            effects.regen.sprite = effects.regenFrames.FirstOrDefault();
+            effects.regen.sortingOrder = 13;   // over the enemy (10), like the hit bursts
+            return effects;
+        }
+
+        /// <summary>A strip's frames in order (by the number after the last _; plain name order puts _10 before _2).</summary>
+        static Sprite[] Frames(string artPath)
+        {
+            var frames = AssetDatabase.LoadAllAssetsAtPath(ArtFolder + artPath).OfType<Sprite>()
+                .OrderBy(sprite => int.TryParse(sprite.name.Substring(sprite.name.LastIndexOf('_') + 1), out int n) ? n : 0)
+                .ToArray();
+            if (frames.Length == 0) Debug.LogError($"BattleSceneBuilder: no frames in {artPath}");
+            return frames;
+        }
+
+        /// <summary>
+        /// The feedback layer (BattleFeel): a rect over the whole screen for damage numbers, the win's flash and
+        /// confetti, with the label the numbers are copied from and the hit-burst frames.
+        /// </summary>
+        static BattleFeel CreateFeel(RectTransform screen, Combatant player, Combatant enemy)
+        {
+            var layer = CreateRect("Feel", screen);
+            Stretch(layer, 0f, 0f);
+            var feel = layer.gameObject.AddComponent<BattleFeel>();
+            feel.player = player;
+            feel.enemy = enemy;
+            feel.layer = layer;
+            feel.burstFrames = AssetDatabase.LoadAllAssetsAtPath(ArtFolder + "VFX/vfx_hit_burst.png")
+                .OfType<Sprite>().OrderBy(sprite => sprite.name).ToArray();
+            if (feel.burstFrames.Length == 0) Debug.LogError("BattleSceneBuilder: no frames in VFX/vfx_hit_burst.png");
+
+            // The logo style (outline and drop shadow) keeps a number readable over any backdrop.
+            var number = CreateLogo("Damage Number", layer, "12", Color.white, 10f);
+            Place(number, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(120f, 14f));
+            number.gameObject.SetActive(false);
+            feel.numberTemplate = number.GetComponent<TMP_Text>();
+            return feel;
+        }
+
         static ResultPanel CreateResultPanel(RectTransform screen, BattleManager battle)
         {
             var panel = CreateImage("Result Panel", screen, LoadSprite("UI/Panels/panel_dark.png"));
             panel.type = Image.Type.Sliced;
             Place(panel.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(200f, 112f));
+            // panel_dark is 92% opaque, and with linear blending Quill, the timer and the slots showed through the
+            // stats. A second copy inside it (drawn before the text) makes it all but solid, with the same corners.
+            var backing = CreateImage("Backing", panel.rectTransform, panel.sprite);
+            backing.type = Image.Type.Sliced;
+            backing.raycastTarget = false;
+            Stretch(backing.rectTransform, 0f, 0f);
             var result = panel.gameObject.AddComponent<ResultPanel>();
 
             result.title = CreateText("Title", panel.rectTransform, TitleSize, TextAlignmentOptions.Center, Gold, display: true);
@@ -442,7 +557,11 @@ namespace TriviaAttack
             Stretch(root, 0f, 0f);
             var menu = root.gameObject.AddComponent<PauseMenu>();
             menu.pauseButton = pauseButton;
-            menu.hiddenWhilePaused = battle.questionUI.gameObject.AddComponent<CanvasGroup>();
+            menu.hiddenWhilePaused = new[]
+            {
+                battle.questionUI.gameObject.AddComponent<CanvasGroup>(),
+                battle.powerUps.gameObject.AddComponent<CanvasGroup>(),
+            };
 
             var overlay = CreateImage("Overlay", root, null);
             overlay.color = new Color(0.05f, 0.04f, 0.1f, 0.9f);

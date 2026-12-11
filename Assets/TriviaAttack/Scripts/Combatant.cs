@@ -39,11 +39,19 @@ namespace TriviaAttack
         public bool Shielded { get; set; }
         /// <summary>Fired with (health, maxHealth) whenever health changes.</summary>
         public event Action<int, int> HealthChanged;
-
-        const float PixelsPerUnit = 64f;
+        /// <summary>
+        /// Fired the moment a hit lands, with (this fighter, the damage, whether the Shield blocked it). BattleFeel
+        /// answers it with the hit burst, the damage number and the shake.
+        /// </summary>
+        public event Action<Combatant, int, bool> Struck;
 
         SpriteAnimator anim;
         SpriteRenderer sprite;
+        // What an attack in progress has set up, so Interrupt can undo it if the battle stops mid-swing.
+        Action<string> frameHandler;
+        Vector3 attackHome;
+        bool awayFromHome, homeFacesRight;
+        GameObject projectile;
 
         void Awake()
         {
@@ -103,8 +111,10 @@ namespace TriviaAttack
                 yield break;
             }
 
-            Vector3 home = transform.position;
+            Vector3 home = attackHome = transform.position;
+            awayFromHome = true;
             Vector3 targetPos = target.transform.position;
+            homeFacesRight = targetPos.x > home.x;
             float side = Mathf.Sign(home.x - targetPos.x);
             yield return MoveTo(new Vector3(targetPos.x + side * (strikeDistance + target.bulk), home.y, home.z), dashSeconds);
 
@@ -115,13 +125,14 @@ namespace TriviaAttack
                 hit = true;
                 target.TakeHit(damage);
             }
-            anim.OnEventFrame += OnEventFrame;
+            ListenForEventFrame(OnEventFrame);
             anim.Play("attack", restart: true, onComplete: () => finished = true);
             yield return new WaitUntil(() => finished);
-            anim.OnEventFrame -= OnEventFrame;
+            ListenForEventFrame(null);
             if (!hit) target.TakeHit(damage);   // a clip without an event frame still lands
 
             yield return MoveTo(home, dashSeconds);
+            awayFromHome = false;
             anim.Face(targetPos.x > home.x);
             anim.Play(anim.startClip);
             yield return new WaitWhile(() => target.IsReacting);
@@ -140,10 +151,10 @@ namespace TriviaAttack
                 fired = true;
                 anim.Paused = true;
             }
-            anim.OnEventFrame += OnEventFrame;
+            ListenForEventFrame(OnEventFrame);
             anim.Play("attack", restart: true, onComplete: () => finished = true);
             yield return new WaitUntil(() => fired || finished);
-            anim.OnEventFrame -= OnEventFrame;
+            ListenForEventFrame(null);
 
             var sprite = megaPencil.sprite;
             float shortest = (sprite.border.x + sprite.border.z) / sprite.pixelsPerUnit;   // eraser end + tip
@@ -174,18 +185,20 @@ namespace TriviaAttack
             anim.Play(anim.startClip);
 
             AudioManager.Play(Sfx.Throw);
-            var projectile = new GameObject("Projectile").AddComponent<SpriteRenderer>();
-            projectile.sprite = castProjectile;
-            projectile.sortingOrder = sprite.sortingOrder + 2;
+            var thrown = new GameObject("Projectile").AddComponent<SpriteRenderer>();
+            projectile = thrown.gameObject;
+            thrown.sprite = castProjectile;
+            thrown.sortingOrder = sprite.sortingOrder + 2;
             float side = sprite.flipX ? -1f : 1f;   // castOrigin is measured on the unflipped art
-            Vector3 from = transform.position + new Vector3(castOrigin.x * side, castOrigin.y) * transform.localScale.x / PixelsPerUnit;
+            Vector3 from = transform.position + new Vector3(castOrigin.x * side, castOrigin.y) * transform.localScale.x / GameRules.PixelsPerUnit;
             Vector3 to = target.transform.position + Vector3.up * 0.4f;   // the target's chest
             for (float t = 0f; t < 1f; t += Time.deltaTime / projectileSeconds)
             {
-                projectile.transform.position = Vector3.Lerp(from, to, t) + Vector3.up * (0.25f * Mathf.Sin(t * Mathf.PI));   // a low arc
+                thrown.transform.position = Vector3.Lerp(from, to, t) + Vector3.up * (0.25f * Mathf.Sin(t * Mathf.PI));   // a low arc
                 yield return null;
             }
-            Destroy(projectile.gameObject);
+            Destroy(projectile);
+            projectile = null;
             target.TakeHit(damage);
             yield return new WaitWhile(() => target.IsReacting);
         }
@@ -201,6 +214,38 @@ namespace TriviaAttack
             megaPencil.size = new Vector2(to, height);
         }
 
+        /// <summary>Swaps the handler for the attack clip's event frame (null: none), keeping track of it for Interrupt.</summary>
+        void ListenForEventFrame(Action<string> handler)
+        {
+            if (frameHandler != null) anim.OnEventFrame -= frameHandler;
+            frameHandler = handler;
+            if (handler != null) anim.OnEventFrame += handler;
+        }
+
+        /// <summary>
+        /// Undoes an attack the battle stopped part-way (Quit from the pause menu stops its coroutines): the hit no
+        /// longer lands, a thrown projectile disappears, the Mega Pencil is put away and the fighter is back home in
+        /// its idle pose. Does nothing between attacks.
+        /// </summary>
+        public void Interrupt()
+        {
+            ListenForEventFrame(null);
+            if (projectile)
+            {
+                Destroy(projectile);
+                projectile = null;
+            }
+            if (megaPencil) megaPencil.gameObject.SetActive(false);
+            anim.Paused = false;
+            if (awayFromHome)
+            {
+                transform.position = attackHome;
+                anim.Face(homeFacesRight);
+                awayFromHome = false;
+            }
+            if (!IsDead && !IsReacting) anim.Play(anim.startClip);
+        }
+
         /// <summary>Raises or lowers max health and fills up to it (badge perks at a battle's start).</summary>
         public void SetMaxHealth(int max)
         {
@@ -209,12 +254,14 @@ namespace TriviaAttack
             HealthChanged?.Invoke(Health, maxHealth);
         }
 
-        public void Heal(int amount)
+        /// <summary>Adds health up to maxHealth; returns how much it actually went up.</summary>
+        public int Heal(int amount)
         {
             int before = Health;
             Health = Mathf.Min(maxHealth, Health + amount);
             if (Health > before) AudioManager.Play(Sfx.Heal);
             HealthChanged?.Invoke(Health, maxHealth);
+            return Health - before;
         }
 
         /// <summary>Brings a defeated fighter back with the given health (Extra Life).</summary>
@@ -233,6 +280,7 @@ namespace TriviaAttack
             {
                 Shielded = false;
                 AudioManager.Play(Sfx.Block);
+                Struck?.Invoke(this, 0, true);
                 if (anim.HasClip("block"))
                 {
                     IsReacting = true;
@@ -247,6 +295,7 @@ namespace TriviaAttack
 
             Health = Mathf.Max(0, Health - damage);
             HealthChanged?.Invoke(Health, maxHealth);
+            Struck?.Invoke(this, damage, false);
             AudioManager.Play(isHero ? Sfx.Hurt : Sfx.Hit);
             if (IsDead && !isHero) AudioManager.Play(Sfx.EnemyDefeat);
             IsReacting = true;

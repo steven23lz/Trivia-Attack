@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.U2D.Sprites;
 using UnityEngine;
@@ -29,8 +30,9 @@ namespace TriviaAttack
         {
             if (!assetPath.StartsWith(ArtFolder + "/")) return;
 
-            // Strips, sheets and VFX animations are one row of square frames. Everything else, including the
-            // character atlases (use the strips instead) and 9-sliced VFX, is imported as a single sprite.
+            // Strips, sheets and VFX animations are one row of frames: square, or N wide ones for a name ending in
+            // _<N>f (vfx_ink_splat_8f.png: 8 frames). Everything else, including the character atlases (use the strips
+            // instead) and 9-sliced VFX, is imported as a single sprite.
             var border = NineSliceBorder(assetPath);
             bool sliced = assetPath.Contains("/strips/") || assetPath.EndsWith("_sheet.png") ||
                           (assetPath.Contains("/VFX/") && border == Vector4.zero);
@@ -77,15 +79,20 @@ namespace TriviaAttack
         }
 
         /// <summary>
-        /// Cuts a one-row strip into square frames named name_0, name_1, ... Sprites that already exist
-        /// keep their IDs so scene, prefab and SpriteAnimator references survive a reslice.
+        /// Cuts a one-row strip into frames named name_0, name_1, ...: square ones, or FrameCount wide ones when the
+        /// name says how many. Sprites that already exist keep their IDs so scene, prefab and SpriteAnimator references
+        /// survive a reslice.
         /// </summary>
         void SliceRow(TextureImporter importer, SpriteAlignment alignment, Vector2 pivot)
         {
             var size = ReadPngSize(assetPath);
-            if (size.y == 0 || size.x % size.y != 0)
+            string baseName = Path.GetFileNameWithoutExtension(assetPath);
+            int frames = FrameCount(baseName);
+            int cell = frames > 0 && size.x % frames == 0 ? size.x / frames : size.y;
+            if (size.y == 0 || cell == 0 || size.x % cell != 0)
             {
-                Debug.LogWarning($"ArtImportPostprocessor: {assetPath} is {size.x}x{size.y}, not a row of square frames. Left unsliced.", importer);
+                Debug.LogWarning($"ArtImportPostprocessor: {assetPath} is {size.x}x{size.y}, not a row of square frames " +
+                                 "(or of the _<N>f count its name gives). Left unsliced.", importer);
                 return;
             }
 
@@ -97,8 +104,6 @@ namespace TriviaAttack
             var existingIds = new Dictionary<string, GUID>();
             foreach (var r in provider.GetSpriteRects()) existingIds[r.name] = r.spriteID;
 
-            string baseName = Path.GetFileNameWithoutExtension(assetPath);
-            int cell = size.y;
             var rects = new SpriteRect[size.x / cell];
             var pairs = new List<SpriteNameFileIdPair>(rects.Length);
             for (int i = 0; i < rects.Length; i++)
@@ -108,7 +113,7 @@ namespace TriviaAttack
                 {
                     name = spriteName,
                     spriteID = existingIds.TryGetValue(spriteName, out var id) ? id : GUID.Generate(),
-                    rect = new Rect(i * cell, 0, cell, cell),
+                    rect = new Rect(i * cell, 0, cell, size.y),
                     alignment = alignment,
                     pivot = pivot,
                 };
@@ -117,6 +122,13 @@ namespace TriviaAttack
             provider.SetSpriteRects(rects);
             provider.GetDataProvider<ISpriteNameFileIdDataProvider>().SetNameFileIdPairs(pairs);
             provider.Apply();
+        }
+
+        /// <summary>The N of a name ending in _&lt;N&gt;f (a strip of N frames that aren't square), else 0.</summary>
+        static int FrameCount(string baseName)
+        {
+            var match = Regex.Match(baseName, @"_(\d+)f$");
+            return match.Success ? int.Parse(match.Groups[1].Value) : 0;
         }
 
         /// <summary>Width and height from the PNG header; the texture isn't loaded yet during preprocess.</summary>

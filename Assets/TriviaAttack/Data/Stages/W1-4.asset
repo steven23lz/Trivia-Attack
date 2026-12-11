@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: W1-4
   m_EditorClassIdentifier: Assembly-CSharp::TriviaAttack.StageData
   displayName: 1-4
-  sky: {fileID: 21300000, guid: f900ccb774f0a38408b3b093387c0a0e, type: 3}
-  far: {fileID: 21300000, guid: 9f55c4cbaee50c64d807f27542685725, type: 3}
-  ground: {fileID: 21300000, guid: 2bb489978e62ab046a4f2e9ad66f9320, type: 3}
+  sky: {fileID: 21300000, guid: 2661a12dd3277e54ebdd6e4b5149a93d, type: 3}
+  far: {fileID: 0}
+  ground: {fileID: 0}
   subjects:
   - math
   - english

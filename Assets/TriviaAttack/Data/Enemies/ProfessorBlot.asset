@@ -23,6 +23,7 @@ MonoBehaviour:
   isBoss: 1
   arena: {fileID: 0}
   coins: 50
+  gimmick: 0
   castChance: 0.5
   castProjectile: {fileID: 227079387, guid: 78c3bbc8538cd2d40be7de602f418361, type: 3}
   castOrigin: {x: -23, y: 31}

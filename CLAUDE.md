@@ -7,7 +7,7 @@ instead of spelling words. Correct answer = the hero attacks. Wrong answer or ti
 Full design plan: `Docs/TriviaAttack_Plan.html` (open in a browser). This file is the working summary.
 
 ## Project facts
-- Unity 6.5 (6000.5.8f1), URP with 2D Renderer (scene has Global Light 2D).
+- Unity 6.5 (6000.5.9f1 since 2026-12-10; 6000.5.8f1 before), URP with 2D Renderer (scene has Global Light 2D).
 - Pixel art: 64 px = 1 unit (PPU 64), reference resolution 320x180, Pixel Perfect Camera.
 - Animation is code-driven with `SpriteAnimator.cs`. Do NOT build Animator Controllers unless asked.
 - UI: uGUI + TextMeshPro. Answer buttons and panels are 9-sliced sprites. Canvas Scaler 320x180 (Expand,
@@ -36,7 +36,7 @@ Full design plan: `Docs/TriviaAttack_Plan.html` (open in a browser). This file i
   If editor_status says "playing", the user may be playtesting: don't stop Play Mode, open scenes or rebuild.
   Automated playtests (editor_play, then eval calls such as MainMenu.StartPicked / answer buttons' onClick, with
   BattleManager's private state read by reflection) write to the user's save: copy
-  `%USERPROFILE%/AppData/LocalLow/DefaultCompany/Trivia Attack/save.json` first and restore it after (the product
+  `%USERPROFILE%/AppData/LocalLow/DefaultCompany/Trivia Attack/save.json` (and save.json.bak) first and restore them after (the product
   was renamed from "Trivia_Attack" on 2026-09-30; that old folder still holds the pre-rename save as a backup). From
   PowerShell 5.1, put C# containing double quotes in a file for `eval_file`; inline `eval` loses the quotes.
   The project's Run In Background is off, so Play Mode barely ticks while the Editor isn't the focused window:
@@ -107,6 +107,8 @@ Sprite Mode Multiple for strips/sheets, sliced by grid at the frame size above.
 Applied automatically to everything under `Assets/TriviaAttack/Art` by
 `Scripts/Editor/ArtImportPostprocessor.cs` (overrides hand edits; bump its `Version` after changing a rule,
 or use Tools > TriviaAttack > Reimport Art). Buttons get 6px 9-slice borders, panels 8px, bar_frame 2px.
+A file name ending `_<N>f` (e.g. `vfx_ghost_fog_6f.png`) is sliced into N equal frames that need not be square;
+other strips are sliced into square frames of the strip's height.
 
 ## Battle rules (starting values)
 damage = base × speed × combo × powerUp
@@ -114,6 +116,18 @@ damage = base × speed × combo × powerUp
 - speed: ×1.5 answered in first third of timer, ×1.2 second third, ×1.0 after
 - combo: 1 + 0.1 × (correct answers in a row before this one), max ×2.0, reset on wrong answer or timeout
 - question timer: 15 s (`BattleManager.questionSeconds`)
+- feedback (`BattleFeel`, on the canvas's "Feel" rect, made by `BattleSceneBuilder.CreateFeel`): every hit fires
+  `Combatant.Struck`, answered with the tinted hit burst (`VFX/vfx_hit_burst.png`), a floating damage number (copied
+  from an inactive logo-style label; gold with "!" for a fast answer or heavy hit), and a 2 px sideways shake of the
+  fighter that was hit. Heavy (25+ damage) or finishing hits add 0.06 s of hit-stop (time scale 0.05; it only undoes
+  its own slow-down, so it can't unfreeze the pause menu or tutorial). The fighter shakes, not the camera: backdrops
+  are exactly 320 px wide, so a camera shake shows black edges. Health and combo bars slide over 0.3 s (`Ease`), the
+  combo label pops when it grows, a win gets a gold flash and confetti (`BattleFeel.Celebrate`), and the result panel
+  pops in with its stars one by one. `BattleManager.feel` may be null (an old scene): the battle plays the same.
+- answers: click, or keys 1-4 / numpad 1-4 (`QuestionUI.Update`; ignored while timeScale is 0; no letter keys,
+  because some questions have letters as choices).
+- after each answer the explanation stays up `ReadPause`: words × 0.15 s, at least `readSeconds` (1.5) and at most
+  `maxReadSeconds` (6); Space / Enter / a click moves on sooner (after 0.4 s). Time Attack keeps its fixed 1 s.
 - enemy damage: Slime 8, Ghost 10, Grimoire 12, Boss 18. Player HP 100 (5 hearts).
 - enemy combo: enemy damage × (1 + 0.1 × that enemy's hits in a row), max ×2.0; reset by a correct answer and
   when the next enemy enters. The player's combo carries across enemies. One combo meter shows whichever side
@@ -138,7 +152,11 @@ bulk, isBoss, tint, coins, drops, clips) and walks in from the right. Player HP 
 the last world ends the game and sets `graduated`), plus every power-up and the new-game coins (20) and power-ups
 (Heal Potion). `GameDataBuilder` appends worlds missing from an existing Campaign asset (matched by displayName).
 World 1 (Meadow School, Math + English): 1-1…1-5 plus 1-Boss (Slime, Red Slime, Big Slime = Typo Slime ×2 scale).
-Red Slime art is a recolour made by `Docs/make_red_slime.py`.
+Red Slime art is a recolour made by `Docs/make_red_slime.py`. World 1's backdrop is
+`Backgrounds/stage1_school/stage1_school_sky.png` (one layer, grass top 35 px above the bottom), drawn by code in
+`Docs/make_meadow_school.py` (no generator credits; 2026-12-11): morning sky, mountains, the meadow with a schoolhouse,
+a Philippine flag on its pole, an acacia on the left and a wooden fence. It replaced the pack's plain three-layer
+meadow (`stage1_meadow`, kept on disk); `GameDataBuilder`'s `MeadowStage` swaps it into existing stage assets.
 World 2 (Science Lab, Science only): 2-1…2-5 plus 2-Boss (Molecule Mite, Slime, Red Slime, Pop-Quiz Ghost;
 boss Erlenmayhem). World 3 (History Halls, History only, mostly Philippine): 3-1…3-5 plus 3-Boss (Pop-Quiz Ghost,
 Grimoire Bat, Red Slime; boss Knightmare, a haunted suit of museum armour). World 4 (Globe Garden, Geography + Arts):
@@ -151,7 +169,10 @@ Shadow Grimoire 80/14, Final Exam Phantom 75/14 and once Ink Slime 70/13, which 
 `GameDataBuilder.BlotHealth`, migrated from 220 once). Worlds 4–5 were added 2026-10-01 as the first content update;
 they're appended to existing saves and unlock after the previous world's boss; the last stage is now 5-Boss.
 `SaveSystem` stores coins, best stars, power-up slots, asked question ids and `graduated` as JSON in
-`Application.persistentDataPath/save.json`. `graduated` is worked out again on every load
+`Application.persistentDataPath/save.json`, written to save.json.tmp then swapped in with the previous save kept
+as save.json.bak (read when save.json is damaged; when neither reads, the damaged file is kept as
+save.json.damaged before a new game starts). A failed write never throws: `SaveSystem.SaveFailed` makes `BadgeToast`
+show "Couldn't save the game". `SaveOnExit` saves when the app is paused (Android home) or quits. `graduated` is worked out again on every load
 (`CampaignData.IsGraduated`: the last world's last stage has stars), because a flag saved before World 3 existed
 kept showing "Graduated!" (the user's report, 2026-10-01). Tools > TriviaAttack > Delete Save File / Show Save File.
 Data assets are created by `GameDataBuilder` when missing and never overwritten.
@@ -191,12 +212,17 @@ WorldMap or Graduation. MainMenu → Practice / Time Attack / Survival → Battl
   Pop-Quiz Ghost and Grimoire Bat) in random order on a random world's backdrop. The Battle builder finds all
   EnemyData in `Data/Enemies`, so new enemies and bosses join these modes and Boss Rush after a rebuild.
 - Battle HUD: a soft dark "HUD Shade" strip under the bottom bars and a dark name strip under the power-up slots
-  (white names), so labels read over light and busy backdrops.
+  (white names), so labels read over light and busy backdrops. The power-up status line is white on a darker strip
+  (`PowerUpManager.statusBacking`, shown only with text) so tier-coloured names read over the sky. "Enemy 2/3" /
+  "Boss 2/6" sits on a matching plate under the question panel's right corner (`BattleManager.enemyCounter`, may be
+  null; Adventure and Boss Rush only). Each answer button shows its key, 1-4, at its left (`QuestionUI.keyHints`,
+  hidden on phones). A new enemy's intro shows a full timer (Time Attack's run clock keeps its value). The result
+  panel has a second panel_dark copy inside it ("Backing"): one alone is 92% opaque and the battle showed through.
 - Subject Practice: no question timer, enemies deal 0 damage (no game over), explanation stays until Next /
   Space / Enter, no power-ups, no coins or stars; pause > Quit shows a summary. Asked questions are still saved.
-- Time Attack: a 60 s clock (`timeAttackSeconds`) that only runs while a question waits, shown on the timer bar
+- Time Attack: a 60 s clock (`GameRules.TimeAttackSeconds`) that only runs while a question waits, shown on the timer bar
   with the seconds left; speed bonus still counts per question. Score = damage dealt, shown on Quill's HP bar
-  (Quill can't be hurt); wrong answer = -3 s (`wrongAnswerPenalty`). Adaptive difficulty over all three levels,
+  (Quill can't be hurt); wrong answer = -3 s (`GameRules.WrongAnswerPenalty`). Adaptive difficulty over all three levels,
   no power-ups, coins from defeated enemies. Best score per subject ("timeattack:<subject>" / "timeattack:mixed").
 - Survival: every subject, endless until Quill falls. Every 5 enemies a new wave: enemies are Lv = wave
   (+20% HP, +10% damage per level, `DamageFormula.LevelledHealth/LevelledDamage`, "Lv2" in the name) and the
@@ -232,10 +258,17 @@ WorldMap or Graduation. MainMenu → Practice / Time Attack / Survival → Battl
   world's boss shows "World N Complete!" with Graduate! (Next Stage hidden). The map's Graduation button shows on any
   cleared world and replays its ceremony. Gowns: `Docs/make_graduate_quill.py` (OUTFITS); diploma, cap and medals:
   `Docs/make_ceremony_art.py` (Art/UI/Icons).
+- Scene changes go through `SceneFader.Load(name)` (never `SceneManager.LoadScene`): a 0.3 s fade to ink, the load,
+  a 0.3 s fade in, on its own DontDestroyOnLoad overlay canvas (sort order 400, under BadgeToast's 500). During it the
+  cover swallows clicks, the old scene's EventSystem is off, the time scale is 0 (so no question times out or key
+  answers behind the dark) and a second Load is ignored; the new scene starts at time scale 1. Methods that set
+  hand-off statics (BattleSetup, GraduationScreen.World, Tutorial.Requested) return early while `SceneFader.Busy`,
+  and so does Esc in PauseMenu.
 - Scene names live in `SceneNames`. Each scene has a builder (Tools > TriviaAttack > Build ... Scene) and
-  "Build All Scenes" rebuilds all four; shared builder helpers are in `Editor/SceneBuilderKit.cs`.
-- Pause menu: Resume / Settings / Quit (Quit abandons an Adventure stage, Time Attack or Boss Rush run without
-  saving it; in Practice and Survival it ends the run with the summary).
+  "Build All Scenes" rebuilds all five (Intro, MainMenu, WorldMap, Battle, Graduation); shared builder helpers are in `Editor/SceneBuilderKit.cs`.
+- Pause menu: Resume / Settings / Quit (Quit abandons an Adventure stage, Time Attack or Boss Rush run with no
+  stars, coins or score, but Adventure and Boss Rush save the power-up slots as they are, as after a defeat, so
+  quitting can't win back power-ups spent; in Practice and Survival it ends the run with the summary).
 - Studio: the game is by **Unggois Corporation** (the user's team; see Credits). Intro scene (`IntroBuilder`,
   `StudioIntro`): the logo `Art/Studio/unggois_logo.png`, the "Monkey Cool" photo the user asked for (a chimp in
   sunglasses from the generator, `Docs/generated/monkey_cool.png`; `Docs/make_studio_logo.py` cuts its black
@@ -284,15 +317,31 @@ The user's idea: "real life" school awards with requirements, and perks while eq
   BattleManager damage (`perks.DamageFor(subject, boss)`, combo rate, top speed bonus), `QuestionSeconds`, max HP
   and Shield at the start, coin bonus, stage coins, drop chance (`EnemyData.RollDrop(luck, extraChance)`); the shop
   discount in `ShopPanel.PriceOf`.
-- UI: the MainMenu progress card is a button ("Honours N/20 >", "Graduated!" in gold once earned) opening
+- UI: the MainMenu progress card is a button ("Honours N/22 >", "Graduated!" in gold once earned) opening
   `HonoursHall` (grid 11 x 2, worn slots, requirement with progress bar, perk, Wear / Take off); a title plate under
   Quill ("Quill, <badge>"). Icons: `Art/UI/Badges/badge_<id>.png` (48x56, generated medals and crests fitted by
   `Docs/make_badge_art.py`), listed in `Resources/BadgeCatalog.asset` (GameDataBuilder.LoadOrCreateBadgeCatalog,
   rewritten by the MainMenu builder; also holds the pop-up's font and panel).
 
+## Enemy gimmicks
+The user's choice (2026-12-11): some enemies bend the rules, each with its own animated effect drawn by
+`Docs/make_gimmick_art.py` (strips in `Art/VFX`). `EnemyData.gimmick` (`EnemyGimmick`, stored as a number: add new
+ones at the end), set by `GameDataBuilder`'s `Gimmicks` table (also on existing assets); numbers in `GimmickRules`
+(EnemyData.cs); played by `GimmickEffects` (on the canvas, made by `BattleSceneBuilder.CreateGimmicks`;
+`BattleManager.gimmicks` may be null in an old scene). The intro line warns about each ("It hides an answer!").
+- Vanishing choice (Pop-Quiz Ghost, Petal Ghost, Final Exam Phantom): a little ghost sheet (`vfx_ghost_fog_6f`)
+  covers one random answer, the right one included, until half the timer (5 s untimed), then poofs away
+  (`vfx_ghost_fog_clear_5f`). `QuestionUI.HiddenChoice`; 50/50 and the Answer Key count it.
+- Speed read (Grimoire Bat, Shadow Grimoire): 10 s questions while it is out (`QuestionSeconds`; perks still add),
+  a winged clock (`vfx_speed_clock`) flaps by the speed label. Not in Practice or Time Attack.
+- Regenerate (Red Slime): each hit it lands (a miss or timeout) regrows 10 HP (levelled in Survival), with rising
+  bubbles and plus signs (`vfx_regen`) and a green "+N" (`BattleFeel.ShowHeal`).
+- Ink splat (Inkling, Ink Slime): an ink blot (`vfx_ink_splat_8f`) lands on the question for 3 s, then shrinks away.
+
 ## Pause
 Pause button (right of the timer) or Esc: `Time.timeScale = 0`, the screen is dimmed (hiding the current
-question, so pausing gives no free thinking time) and the last answered question's answer and explanation are
+question, so pausing gives no free thinking time, and the power-up slots, whose tier colours showed through the
+dimmer: `PauseMenu.hiddenWhilePaused` is a list of CanvasGroups) and the last answered question's answer and explanation are
 shown for study (`PauseMenu`). The music drops to 35% while paused (`AudioManager.Duck`).
 
 ## Audio
@@ -373,11 +422,14 @@ The user wants players unable to memorise answers between plays:
 - Every explanation should teach the solution, since the pause screen shows it for study.
 
 ## Architecture
-Scenes: Boot, MainMenu, WorldMap, Battle (one scene reused by all stages).
-ScriptableObjects: StageData, EnemyData, PowerUpData.
+Scenes: Intro, MainMenu, WorldMap, Battle (one scene reused by all stages), Graduation.
+ScriptableObjects: CampaignData, StageData, EnemyData, PowerUpData, BadgeCatalog.
 Scripts: SpriteAnimator, BattleManager (state machine Intro → Question → Resolve → EnemyTurn → Victory/Defeat),
-QuestionBank, QuestionUI, Combatant, PlayerController, EnemyController, PowerUpManager, SaveSystem, AudioManager,
-SettingsPanel. `Resources/Audio` holds the clips AudioManager loads by name.
+QuestionBank, QuestionUI, Combatant (both Quill and the enemy), GimmickEffects, BattleFeel, PowerUpManager,
+SaveSystem, SaveOnExit, AudioManager, SettingsPanel, and more. `GameRules` holds the shared numbers (pixels per unit,
+3 power-up slots, 3 stars, the 80% accuracy star, 5 enemies a Survival wave, Time Attack's 60 s and -3 s, the six
+subjects) and the shared `Title` / `Clock` text helpers: use it instead of repeating them.
+`Resources/Audio` holds the clips AudioManager loads by name.
 Namespace: `TriviaAttack`. Folders: `Assets/TriviaAttack/{Art,Scripts,Prefabs,Data,Scenes}`.
 The Battle scene is generated by Tools > TriviaAttack > Build Battle Scene (`Scripts/Editor/BattleSceneBuilder.cs`);
 change layout there, not by hand, until the scene is handed over to manual editing. SpriteAnimator clips are
@@ -402,7 +454,7 @@ shared player settings, then builds into `Builds/` (ignored by Plastic):
   keep them for crash reports, never ship them. Check an APK with the SDK's build-tools aapt: `aapt dump badging`.
 - Web: NOT a target. The user only wanted to see that it works (2026-10-01; tested fine, build deleted); focus is
   Android and Windows. The web code below stays dormant (it only runs in browsers). Web Build Support was installed
-  with `unity install-modules -e 6000.5.8f1 -m webgl` (5.5 GB; removable in Unity Hub): `Builds/Web/` (index.html + Build/) zipped to `Builds/TriviaAttack-<version>-Web.zip` with
+  with `unity install-modules -e 6000.5.8f1 -m webgl` (now 6000.5.9f1) (5.5 GB; removable in Unity Hub): `Builds/Web/` (index.html + Build/) zipped to `Builds/TriviaAttack-<version>-Web.zip` with
   index.html at the root (itch.io's layout). Gzip + decompression fallback, so any static host works; it must be
   served over http(s), never opened as a file. BuildWeb switches the Editor back afterwards. Web specifics:
   StudioIntro waits for a "Click to play" first (browsers only allow sound after a click, and the theme must start
@@ -463,3 +515,48 @@ the user's save, the Hall, wearing a badge, Quill's title, +10 HP in battle). Pl
    Editor: every lesson from the menu's "?", the auto start for a new save, Skip, the arena; builds 1.3.0.
    Still open: the store release (theme-song permission, company name with a save move, signed .aab, privacy
    policy) whenever the user wants it.
+5. 2026-12-10 review fixes (cloned from GitHub to C:\Users\User\VSC\Trivia-Attack, opened with 6000.5.9f1): safe saves
+   with a .bak, Quit keeps spent power-ups spent, length-based explanation time, keyboard answers, seven hints that
+   gave the answer away rewritten, four over-long answer choices shortened, generated-math wording, a Shop index
+   guard, and HashSet lookups in QuestionBank. Playtested in the Editor the same day (Stage 1-1 cleared, 3 stars; keys, Space to continue, Quit, shop and
+   save all worked; no console errors).
+   The ~90 questions where the right answer was clearly the longest choice were rebalanced the same evening (88,
+   all subjects but math); `QuestionDataTests` now fails if one comes back. All 107 choices over 34 characters fit
+   their buttons at 6 px or more (measured with TMP's GetPreferredValues in the 124x14 label box).
+6. 2026-12-10 feedback pass (after scoring the game with Unity's craft-game-floors skill: feedback visibility 2/5):
+   BattleFeel, sliding bars, the result panel's pop-in (see the feedback line under Battle rules). The Battle scene
+   must be rebuilt (Tools > TriviaAttack > Build Battle Scene) for `BattleManager.feel` to be set. The scene
+   fades, the HUD enemy counter, the solid result panel, the status line's backing, 1-4 key labels on the answers,
+   the pause screen hiding the slots and the full timer during an enemy's intro followed the same day (playtested
+   in the Editor). World 1's backdrop against the title screen's, the last item from that score, was redrawn on
+   2026-12-11 (see item 8).
+   Note: Python 3.15 is installed but without Pillow, which the Docs/make_*.py art scripts need (`pip install pillow`).
+7. 2026-12-10 backlog session (Claude Code on the PC, real shell and the unity CLI): EditMode tests (63, in
+   `Scripts/Editor/Tests`, compiled into Assembly-CSharp-Editor with no asmdef, so they see the game code; Test
+   Runner > EditMode, or `unity command run_tests --mode EditMode --filter Assembly-CSharp-Editor --filter_type
+   assembly`): DamageFormula, AdaptiveDifficulty, MathQuestionGenerator (re-solves each generated question from its
+   text), QuestionBank, SaveData, the save's backup (`SaveSystem.ReadWithBackup` / `WriteSafely` take paths for this)
+   and every question file. `Docs/TestLog.md` is the test log for the defense. Fixed: `SpriteAnimator.Start` played
+   `startClip` over a clip another Start had already chosen, so ceremonies could show World 3's gown; the tutorial's
+   Heal Potion line now needs a Heal Potion held. Playtested every mode, the boss, power-ups and How to Play.
+   Automation notes: `unity command simulate_key` doesn't reach the game's Keyboard here (drive buttons through
+   onClick instead); the scratchpad drivers answer via BattleManager's private `current` question.
+   Defense documents in `Docs/Defense/`: 1-Code-Walkthrough, 2-Presentation-and-Demo (team parts, demo script),
+   3-Panel-Questions (honest answers about AI use, with [fill in] lines the members must answer themselves; don't
+   write claims for them), and `demo_save.json` (World 1 cleared, W2-1..3, 350 coins; copy over save.json).
+8. 2026-12-11 review and gimmicks session (Claude Code on the PC): a code-standards review of Scripts (four
+   perspectives plus an adversarial check; no P0/P1). Its seven P2 fixes: the World Map and Battle never start a
+   locked stage (BattleSetup.Stage outlives Reset Progress, which now clears it), Mega Potion / Phoenix heal to the
+   real max HP (badges raise it), saving never throws and reports failure, a battle that ends or a lesson that
+   starts while the pause menu is open waits for Resume (it used to unfreeze under the menu), Esc on the result panel takes its leave button, Quit mid-attack puts both
+   fighters back (`Combatant.Interrupt`), and every Quit and app exit saves. Plus `GameRules`, dead code removed,
+   the enemy gimmicks and World 1's drawn backdrop. 72 EditMode tests (GameRulesTests, a failed-write test).
+   Playtested in the Editor by driving the game: each gimmick on screen (ghost cover and reveal at half time, ink
+   splat, the bat's 10 s timer and clock, the Red Slime's regrowth 40 -> 50 HP), the Mega Potion amount with a raised
+   max HP, Practice Quit mid-lunge, Esc on the result panel, Time Attack Quit saving, and the map after Reset
+   Progress with a stale World 3 stage (opens World 1).
+   Automation notes: a real key press reaches the game with `InputSystem.QueueStateEvent(Keyboard.current, new
+   KeyboardState(Key.Escape))` from eval WITHOUT calling InputSystem.Update() (the next frame reads it); slowing
+   time (`Time.timeScale = 0.08`) catches mid-attack moments. `run_tests` while a scene is dirty opens a modal
+   "Scene(s) Have Been Modified" dialog that blocks the Editor (and every Pipeline command after it): open the Intro
+   scene or save first.

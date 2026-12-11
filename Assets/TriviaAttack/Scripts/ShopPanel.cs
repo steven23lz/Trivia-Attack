@@ -12,7 +12,7 @@ namespace TriviaAttack
     /// </summary>
     public class ShopPanel : MonoBehaviour
     {
-        public const int SlotCount = 3;
+        const int SlotCount = GameRules.PowerUpSlots;
         const string Welcome = "Tap an item to see what it does, and again to buy it. Legendary, Mythical and " +
                                "Astral power-ups can only be found in battle.";
 
@@ -53,6 +53,7 @@ namespace TriviaAttack
 
         void Tap(int index)
         {
+            if (index >= stock.Length || stock[index] == null) return;   // a Buy button with nothing for sale
             var powerUp = stock[index];
             if (selected != index)
             {
@@ -67,7 +68,7 @@ namespace TriviaAttack
             if (save.powerUps.Count >= SlotCount)
             {
                 AudioManager.Play(Sfx.Wrong, 1.3f, 0.5f);
-                message.text = "Your 3 slots are full. Use a power-up in battle first.";
+                message.text = $"Your {SlotCount} slots are full. Use a power-up in battle first.";
                 return;
             }
             if (save.coins < PriceOf(powerUp))

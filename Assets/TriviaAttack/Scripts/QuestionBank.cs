@@ -20,13 +20,16 @@ namespace TriviaAttack
 
         readonly List<Question> pool;
         readonly List<string> seen;   // question ids, least recently asked first
+        readonly HashSet<string> seenIds;   // the same ids, for fast lookups
         readonly List<Question> deck = new List<Question>();
+        readonly HashSet<Question> inDeck = new HashSet<Question>();
 
         /// <param name="seen">Ids already asked, oldest first. The bank updates it; save it to remember between plays.</param>
         public QuestionBank(IEnumerable<Question> questions, List<string> seen)
         {
             pool = questions.ToList();
             this.seen = seen;
+            seenIds = new HashSet<string>(seen);
         }
 
         public int Count => pool.Count;
@@ -102,7 +105,8 @@ namespace TriviaAttack
                 return WithShuffledChoices(MathQuestionGenerator.Generate(next.difficulty));
 
             deck.RemoveAt(index);
-            seen.Remove(next.id);
+            inDeck.Remove(next);
+            if (!seenIds.Add(next.id)) seen.Remove(next.id);
             seen.Add(next.id);
             return WithShuffledChoices(next);
         }
@@ -116,11 +120,17 @@ namespace TriviaAttack
         /// </summary>
         void Deal(string difficulty)
         {
-            var candidates = pool.Where(q => (difficulty == null || q.difficulty == difficulty) && !deck.Contains(q)).ToList();
-            var unseen = candidates.Where(q => !seen.Contains(q.id)).ToList();
+            var candidates = pool.Where(q => (difficulty == null || q.difficulty == difficulty) && !inDeck.Contains(q)).ToList();
+            var unseen = candidates.Where(q => !seenIds.Contains(q.id)).ToList();
             Shuffle(unseen);
+            // Each id's place in the seen list, worked out once instead of a List.IndexOf per question.
+            var order = new Dictionary<string, int>(seen.Count);
+            for (int i = 0; i < seen.Count; i++) order[seen[i]] = i;
+            var asked = candidates.Where(q => seenIds.Contains(q.id)).OrderBy(q => order[q.id]).ToList();
             deck.AddRange(unseen);
-            deck.AddRange(candidates.Where(q => seen.Contains(q.id)).OrderBy(q => seen.IndexOf(q.id)));
+            deck.AddRange(asked);
+            inDeck.UnionWith(unseen);
+            inDeck.UnionWith(asked);
         }
 
         static Question WithShuffledChoices(Question q)

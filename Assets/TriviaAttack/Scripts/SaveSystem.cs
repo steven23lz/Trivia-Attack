@@ -75,24 +75,27 @@ namespace TriviaAttack
     {
         static SaveData data;
 
-        public static string FilePath => Path.Combine(Application.persistentDataPath, "save.json");
+        /// <summary>Raised when the save couldn't be written; BadgeToast tells the player.</summary>
+        public static event Action SaveFailed;
 
-        /// <summary>The save, read from disk on first use; a new game starts from the campaign's defaults.</summary>
+        public static string FilePath => Path.Combine(Application.persistentDataPath, "save.json");
+        /// <summary>The save before the last one, kept in case save.json is ever damaged.</summary>
+        static string BackupPath => FilePath + ".bak";
+        static string TempPath => FilePath + ".tmp";
+
+        /// <summary>
+        /// The save, read from disk on first use. If save.json is damaged (say the game was closed mid-write) the
+        /// backup is used; a new game starts from the campaign's defaults only when neither can be read.
+        /// </summary>
         public static SaveData Get(CampaignData campaign)
         {
             if (data != null) return data;
-            if (File.Exists(FilePath))
+            data = ReadWithBackup(FilePath, BackupPath);
+            if (data == null)
             {
-                try
-                {
-                    data = JsonUtility.FromJson<SaveData>(File.ReadAllText(FilePath));
-                }
-                catch (ArgumentException e)
-                {
-                    Debug.LogWarning($"SaveSystem: {FilePath} is unreadable ({e.Message}); starting a new game.");
-                }
+                KeepDamagedSave(FilePath);
+                data = campaign.NewSave();
             }
-            data ??= campaign.NewSave();
             // Worked out again on every load: a flag saved before a world was added would otherwise stay set (a save
             // from the two-world version showed "Graduated!" with World 3 unfinished).
             data.graduated = campaign.IsGraduated(data);
@@ -119,20 +122,115 @@ namespace TriviaAttack
             }
             int survivalDefeated = save.BestScore(BattleSetup.ScoreKey(GameMode.Survival, new string[0]));
             if (survivalDefeated > 0)
-                save.stats.bestSurvivalWave = Mathf.Max(save.stats.bestSurvivalWave, 1 + survivalDefeated / BattleManager.EnemiesPerWave);
+                save.stats.bestSurvivalWave = Mathf.Max(save.stats.bestSurvivalWave, 1 + survivalDefeated / GameRules.EnemiesPerWave);
             save.stats.coinsEarned = Mathf.Max(save.stats.coinsEarned, save.coins);
         }
 
+        /// <summary>
+        /// The save at path, or, when that is missing or unreadable, the one at backupPath; null when neither can be
+        /// read. Takes the paths so the tests can run it on files of their own.
+        /// </summary>
+        public static SaveData ReadWithBackup(string path, string backupPath)
+        {
+            var save = TryRead(path);
+            if (save != null) return save;
+            save = TryRead(backupPath);
+            if (save != null) Debug.LogWarning($"SaveSystem: {Path.GetFileName(path)} was unreadable; restored {backupPath}.");
+            return save;
+        }
+
+        /// <summary>The save at path, or null if it is missing or unreadable.</summary>
+        static SaveData TryRead(string path)
+        {
+            if (!File.Exists(path)) return null;
+            try
+            {
+                return JsonUtility.FromJson<SaveData>(File.ReadAllText(path));
+            }
+            catch (Exception e) when (e is ArgumentException || e is IOException || e is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"SaveSystem: {path} is unreadable ({e.Message}).");
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Writes the save (see WriteSafely) and, on the web, copies it to the browser's storage. Never throws: a save
+        /// that can't be written is logged and announced (SaveFailed), and the game goes on with what is in memory.
+        /// </summary>
         public static void Save()
         {
-            if (data != null) File.WriteAllText(FilePath, JsonUtility.ToJson(data, true));
+            if (data == null) return;
+            if (!WriteSafely(FilePath, JsonUtility.ToJson(data, true)))
+            {
+                SaveFailed?.Invoke();
+                return;
+            }
             SyncBrowserStorage();
+        }
+
+        /// <summary>
+        /// Writes json to path + ".tmp" first, then swaps it in, keeping the old file as path + ".bak". A crash or
+        /// power cut mid-write can then never leave the save half written. Returns false, without throwing, when
+        /// even the direct write fails (a full disk, a file locked by another program).
+        /// </summary>
+        public static bool WriteSafely(string path, string json)
+        {
+            string temp = path + ".tmp", backup = path + ".bak";
+            try
+            {
+                File.WriteAllText(temp, json);
+                if (File.Exists(path)) File.Replace(temp, path, backup);
+                else File.Move(temp, path);
+                return true;
+            }
+            catch (Exception e) when (IsFileError(e))
+            {
+                // File.Replace isn't supported everywhere (some web and mobile file systems): copy the old save to
+                // the backup and overwrite instead.
+                Debug.LogWarning($"SaveSystem: safe save failed ({e.Message}); writing directly.");
+            }
+            try
+            {
+                if (File.Exists(path)) File.Copy(path, backup, true);
+                File.WriteAllText(path, json);
+                if (File.Exists(temp)) File.Delete(temp);
+                return true;
+            }
+            catch (Exception e) when (IsFileError(e))
+            {
+                Debug.LogError($"SaveSystem: couldn't write {path} ({e.Message}).");
+                return false;
+            }
+        }
+
+        static bool IsFileError(Exception e) =>
+            e is IOException || e is UnauthorizedAccessException || e is PlatformNotSupportedException;
+
+        /// <summary>
+        /// A save that exists but can't be read (and no backup could stand in) is about to be replaced by a new game:
+        /// keep a copy as save.json.damaged, so the next saves can't rotate the only trace of it away.
+        /// </summary>
+        static void KeepDamagedSave(string path)
+        {
+            if (!File.Exists(path)) return;
+            try
+            {
+                File.Copy(path, path + ".damaged", true);
+                Debug.LogWarning($"SaveSystem: {path} and its backup were unreadable; a new game starts, and the old " +
+                                 "file is kept as save.json.damaged.");
+            }
+            catch (Exception e) when (IsFileError(e))
+            {
+                Debug.LogWarning($"SaveSystem: couldn't keep a copy of the unreadable save ({e.Message}).");
+            }
         }
 
         public static void Delete()
         {
             data = null;
-            if (File.Exists(FilePath)) File.Delete(FilePath);
+            foreach (string path in new[] { FilePath, BackupPath, TempPath })
+                if (File.Exists(path)) File.Delete(path);
             SyncBrowserStorage();
         }
 
@@ -150,6 +248,10 @@ namespace TriviaAttack
 
         // Domain reload is disabled, so drop the cached save and read the file again on every Play.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() => data = null;
+        static void ResetStatics()
+        {
+            data = null;
+            SaveFailed = null;
+        }
     }
 }
