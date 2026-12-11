@@ -1,0 +1,63 @@
+{
+    "coins": 350,
+    "stages": [
+        {
+            "stage": "W1-1",
+            "stars": 3
+        },
+        {
+            "stage": "W1-2",
+            "stars": 3
+        },
+        {
+            "stage": "W1-3",
+            "stars": 3
+        },
+        {
+            "stage": "W1-4",
+            "stars": 3
+        },
+        {
+            "stage": "W1-5",
+            "stars": 3
+        },
+        {
+            "stage": "W1-Boss",
+            "stars": 3
+        },
+        {
+            "stage": "W2-1",
+            "stars": 3
+        },
+        {
+            "stage": "W2-2",
+            "stars": 3
+        },
+        {
+            "stage": "W2-3",
+            "stars": 3
+        }
+    ],
+    "powerUps": [
+        "HealPotion",
+        "Shield",
+        "MegaPencil"
+    ],
+    "seenQuestions": [],
+    "graduated": false,
+    "bestScores": [],
+    "stats": {
+        "answered": 0,
+        "correct": 0,
+        "bestStreak": 0,
+        "coinsEarned": 0,
+        "bestSurvivalWave": 0,
+        "foundLegendary": false,
+        "correctBySubject": [],
+        "bossesDefeated": [],
+        "daysPlayed": []
+    },
+    "badges": [],
+    "equippedBadges": [],
+    "tutorialDone": true
+}
