@@ -15,11 +15,13 @@ namespace TriviaAttack
     /// </summary>
     public class PowerUpManager : MonoBehaviour
     {
-        public Button[] slotButtons = new Button[3];
-        public Image[] slotIcons = new Image[3];
-        public TMP_Text[] slotLabels = new TMP_Text[3];
+        public Button[] slotButtons = new Button[GameRules.PowerUpSlots];
+        public Image[] slotIcons = new Image[GameRules.PowerUpSlots];
+        public TMP_Text[] slotLabels = new TMP_Text[GameRules.PowerUpSlots];
         [Tooltip("Shows the armed power-ups (Shield, Double Damage, Mega Pencil) and short messages.")]
         public TMP_Text status;
+        [Tooltip("Dark strip behind the status line, shown only while it has text (tier colours need a dark backing).")]
+        public Graphic statusBacking;
         [Tooltip("The 16:9 Screen rect. It is centred on the camera, so a world position × 64 is its local position.")]
         public RectTransform screen;
         public float flySeconds = 0.6f;
@@ -31,8 +33,9 @@ namespace TriviaAttack
         /// <summary>Fired with the coins a drop was sold for because every slot was full.</summary>
         public event Action<int> DropSold;
 
-        const float PixelsPerUnit = 64f;
-        readonly PowerUpData[] slots = new PowerUpData[3];
+        const float PixelsPerUnit = GameRules.PixelsPerUnit;
+        static readonly Color CoinText = new Color32(40, 36, 60, 255);   // ink: the amount rises over the backdrop
+        readonly PowerUpData[] slots = new PowerUpData[GameRules.PowerUpSlots];
         string armedText = "";
         Coroutine flash;
 
@@ -47,6 +50,7 @@ namespace TriviaAttack
                 });
             }
             SetInteractable(false);
+            SetStatus(status.text);
             Refresh();
         }
 
@@ -90,7 +94,7 @@ namespace TriviaAttack
         public void SetArmed(string text)
         {
             armedText = text;
-            if (flash == null) status.text = text;
+            if (flash == null) SetStatus(text);
         }
 
         /// <summary>Shows a message on the status line for a few seconds.</summary>
@@ -102,10 +106,16 @@ namespace TriviaAttack
 
         IEnumerator FlashRoutine(string message, float seconds)
         {
-            status.text = message;
+            SetStatus(message);
             yield return new WaitForSeconds(seconds);
             flash = null;
-            status.text = armedText;
+            SetStatus(armedText);
+        }
+
+        void SetStatus(string text)
+        {
+            status.text = text;
+            if (statusBacking) statusBacking.enabled = !string.IsNullOrEmpty(text);
         }
 
         /// <summary>
@@ -168,7 +178,7 @@ namespace TriviaAttack
             label.rectTransform.anchoredPosition = new Vector2(12f, 0f);
             label.fontSize = 8f;
             label.alignment = TextAlignmentOptions.Left;
-            label.color = status.color;
+            label.color = CoinText;
             label.raycastTarget = false;
             label.text = $"+{amount}";
 

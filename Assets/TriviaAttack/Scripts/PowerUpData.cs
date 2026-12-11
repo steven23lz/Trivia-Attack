@@ -81,11 +81,17 @@ namespace TriviaAttack
         public Sprite icon;
         public PowerUpEffect effect;
         public PowerUpTier tier;
-        [Tooltip("Heal: HP restored. Double Damage: damage multiplier. Extra Time: seconds added. " +
-                 "Extra Life / Phoenix: HP after reviving. Unused by the others.")]
+        [Tooltip("Heal: HP restored (FullHeal or more: all of it). Double Damage: damage multiplier. Extra Time: " +
+                 "seconds added. Extra Life: HP after reviving. Unused by the others (the Phoenix always revives in full).")]
         public float value;
         [Tooltip("One short sentence for the shop and the pickup message.")]
         public string description;
+
+        /// <summary>
+        /// A Heal of this value or more (the Mega Potion's 100) restores all of max HP, which the Honours badges can
+        /// raise above 100.
+        /// </summary>
+        public const float FullHeal = 100f;
 
         /// <summary>Shop price in coins; 0 when it can only be found in battle.</summary>
         public int Price => PowerUpTiers.Price(tier);

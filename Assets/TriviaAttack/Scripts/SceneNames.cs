@@ -1,6 +1,6 @@
 namespace TriviaAttack
 {
-    /// <summary>Scene names for SceneManager.LoadScene; each must be in the build settings.</summary>
+    /// <summary>Scene names for SceneFader.Load; each must be in the build settings.</summary>
     public static class SceneNames
     {
         public const string Intro = "Intro";

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace TriviaAttack
@@ -285,24 +284,27 @@ namespace TriviaAttack
         /// <summary>Hooked to the On to World N button: the world map, on the next world.</summary>
         public void NextWorld()
         {
+            if (SceneFader.Busy) return;   // a fade already set up the next scene
             BattleSetup.Mode = GameMode.Adventure;
             BattleSetup.Stage = campaign.worlds[world + 1].stages[0];
-            SceneManager.LoadScene(SceneNames.WorldMap);
+            SceneFader.Load(SceneNames.WorldMap);
         }
 
         /// <summary>Hooked to the Map button: the world map, on this world.</summary>
         public void BackToMap()
         {
+            if (SceneFader.Busy) return;   // a fade already set up the next scene
             BattleSetup.Mode = GameMode.Adventure;
             BattleSetup.Stage = campaign.worlds[world].stages.Last();
-            SceneManager.LoadScene(SceneNames.WorldMap);
+            SceneFader.Load(SceneNames.WorldMap);
         }
 
         /// <summary>Hooked to Roll Credits (the final graduation): the main menu's credits with the theme song.</summary>
         public void RollCredits()
         {
+            if (SceneFader.Busy) return;   // a fade already set up the next scene
             MainMenu.RollCreditsOnStart = true;
-            SceneManager.LoadScene(SceneNames.MainMenu);
+            SceneFader.Load(SceneNames.MainMenu);
         }
     }
 }

@@ -1,9 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace TriviaAttack
@@ -28,10 +28,8 @@ namespace TriviaAttack
     public class BattleManager : MonoBehaviour
     {
         const float MegaPencilBossMultiplier = 3f;
-        public const int EnemiesPerWave = 5;
         // The timer ticks for the last seconds of a question, or of Time Attack's clock.
         const int QuestionTickSeconds = 3, ClockTickSeconds = 5;
-        static readonly string[] AllSubjects = { "math", "science", "english", "history", "geography", "arts" };
         static readonly string[] BossRushDifficulties = { "medium", "hard" };
 
         public CampaignData campaign;
@@ -54,6 +52,14 @@ namespace TriviaAttack
         public Sprite scoreFill;
         public QuestionUI questionUI;
         public ComboMeter comboMeter;
+        [Tooltip("Hit bursts, damage numbers, shakes and the win's confetti. The battle plays the same without it.")]
+        public BattleFeel feel;
+        [Tooltip("Shows the enemy gimmicks (fog, ink, winged clock, regrowing). May be empty in an old scene: the " +
+                 "timer and regrowing still apply, the answer-hiding and ink don't.")]
+        public GimmickEffects gimmicks;
+        [Tooltip("\"Enemy 2/3\" / \"Boss 2/6\" on a dark plate (its parent), shown in Adventure and Boss Rush. May be " +
+                 "empty in an old scene.")]
+        public TMP_Text enemyCounter;
         public PowerUpManager powerUps;
         public PauseMenu pauseMenu;
         public ResultPanel result;
@@ -61,15 +67,16 @@ namespace TriviaAttack
         public Tutorial tutorial;
         [Tooltip("Seconds to answer each question.")]
         public float questionSeconds = 15f;
-        [Tooltip("Seconds the answer and explanation stay on screen after the attack finishes.")]
+        [Tooltip("The fewest seconds the answer and explanation stay on screen after the attack finishes.")]
         public float readSeconds = 1.5f;
+        [Tooltip("Seconds per word of the explanation, so longer ones stay up long enough to read.")]
+        public float secondsPerWord = 0.15f;
+        [Tooltip("The most seconds an explanation stays up. Space, Enter or a click/tap moves on sooner.")]
+        public float maxReadSeconds = 6f;
 
         [Header("Time Attack")]
-        [Tooltip("Seconds on the clock. It only runs while a question waits for an answer.")]
-        public float timeAttackSeconds = 60f;
-        [Tooltip("Seconds a wrong answer takes off the clock.")]
-        public float wrongAnswerPenalty = 3f;
-        [Tooltip("Replaces readSeconds, to keep the pace up.")]
+        [Tooltip("Replaces readSeconds, to keep the pace up. (The clock and the penalty are GameRules, which the " +
+                 "main menu describes too.)")]
         public float timeAttackReadSeconds = 1f;
 
         [Header("Boss Rush")]
@@ -110,8 +117,14 @@ namespace TriviaAttack
         bool luckyBattle;       // Lucky Clover: every enemy for the rest of the battle drops, and rarer tiers
         Perks perks = new Perks();   // from the equipped Honours badges (none in Time Attack)
 
-        /// <summary>The question timer, with the badges' extra seconds.</summary>
-        float QuestionSeconds => questionSeconds + perks.timerSeconds;
+        /// <summary>The question timer (shorter against a SpeedRead enemy), with the badges' extra seconds.</summary>
+        float QuestionSeconds => (SpeedRead ? GimmickRules.SpeedReadSeconds : questionSeconds) + perks.timerSeconds;
+
+        /// <summary>Whether each question has its own timer: not in Practice (none) or Time Attack (one run clock).</summary>
+        bool PerQuestionTimer => Mode != GameMode.Practice && Mode != GameMode.TimeAttack;
+
+        /// <summary>A Grimoire Bat is up and there is a question timer for it to shorten.</summary>
+        bool SpeedRead => currentEnemy && currentEnemy.gimmick == EnemyGimmick.SpeedRead && PerQuestionTimer;
 
         bool TimeUp => Mode == GameMode.TimeAttack && clockLeft <= 0f;
         /// <summary>Practice has no game over and Time Attack costs clock time instead, so Quill takes no damage.</summary>
@@ -127,14 +140,17 @@ namespace TriviaAttack
             perks = Mode == GameMode.TimeAttack ? new Perks() : Badges.EquippedPerks(save);
             result.leaveLabel.text = Mode == GameMode.Adventure ? "Map" : "Menu";
 
-            string[] subjects = BattleSetup.Subjects.Length > 0 ? BattleSetup.Subjects : AllSubjects;
+            string[] subjects = BattleSetup.Subjects.Length > 0 ? BattleSetup.Subjects : GameRules.Subjects;
             string[] difficulties = new string[0];
             string[] allowed = difficulties;   // what AdaptiveDifficulty may ask
             if (Mode == GameMode.Adventure || Mode == GameMode.BossRush)
             {
                 if (Mode == GameMode.Adventure)
                 {
-                    Stage = BattleSetup.Stage != null ? BattleSetup.Stage : campaign.FirstUnclearedStage(save);
+                    // A stage that is still locked (BattleSetup kept from before Reset Progress) plays the first
+                    // uncleared one instead, so stars can't be won out of order.
+                    var asked = BattleSetup.Stage;
+                    Stage = asked != null && campaign.IsUnlocked(asked, save) ? asked : campaign.FirstUnclearedStage(save);
                     BattleSetup.Stage = Stage;
                     subjects = Stage.subjects;
                     difficulties = allowed = Stage.difficulties;
@@ -176,14 +192,14 @@ namespace TriviaAttack
                         break;
                     case GameMode.TimeAttack:
                         powerUps.gameObject.SetActive(false);   // no power-ups, so scores compare fairly
-                        clockLeft = timeAttackSeconds;
+                        clockLeft = GameRules.TimeAttackSeconds;
                         questionUI.SetTimer(1f, DamageFormula.SpeedBonus(0f));
                         questionUI.SetClock(clockLeft);
                         playerBar.enabled = false;
                         playerBar.fill.sprite = scoreFill;
                         ShowScore();
                         questionUI.ShowMessage($"Time Attack: {SubjectTitle(subjects)}. Deal as much damage as you can in " +
-                            $"{timeAttackSeconds:0} seconds! Wrong answers cost {wrongAnswerPenalty:0} s.");
+                            $"{GameRules.TimeAttackSeconds:0} seconds! Wrong answers cost {GameRules.WrongAnswerPenalty:0} s.");
                         break;
                     case GameMode.Survival:
                         allowed = SurvivalDifficulties(wave);   // the bank loads every difficulty; each wave allows more
@@ -248,8 +264,8 @@ namespace TriviaAttack
         }
 
         /// <summary>A How to Play lesson, if the tutorial is running and hasn't taught it yet.</summary>
-        IEnumerator Teach(Tutorial.Lesson lesson, bool hasPowerUps = false) =>
-            tutorial && tutorial.Active ? tutorial.Teach(lesson, hasPowerUps) : null;
+        IEnumerator Teach(Tutorial.Lesson lesson, bool hasPowerUps = false, bool holdsHealPotion = false) =>
+            tutorial && tutorial.Active ? tutorial.Teach(lesson, hasPowerUps, holdsHealPotion) : null;
 
         void OnTutorialFinished()
         {
@@ -285,7 +301,11 @@ namespace TriviaAttack
         /// The Adventure stage whose wave has this enemy (a boss's own stage), or the last stage, the final world's
         /// boss stage, for an enemy no stage uses (the Grade Reaper, Boss Rush's secret last boss).
         /// </summary>
-        StageData HomeStage(EnemyData data) => campaign.Stages.FirstOrDefault(s => s.wave.Contains(data)) ?? campaign.Stages.Last();
+        StageData HomeStage(EnemyData data)
+        {
+            var home = campaign.Stages.FirstOrDefault(s => s.wave.Contains(data));
+            return home ? home : campaign.Stages.Last();   // Unity's null check, not ??, for a UnityEngine.Object
+        }
 
         /// <summary>The pool's enemies in random order, forever, never the same one twice in a row.</summary>
         static IEnumerable<EnemyData> RandomEnemies(EnemyData[] pool)
@@ -324,7 +344,7 @@ namespace TriviaAttack
             powerUps.StartCoroutine(powerUps.CollectDrop(drop, body));
         }
 
-        static string SubjectTitle(string[] subjects) => subjects.Length == 1 ? MainMenu.Title(subjects[0]) : "Mixed";
+        static string SubjectTitle(string[] subjects) => subjects.Length == 1 ? GameRules.Title(subjects[0]) : "Mixed";
 
         static string PracticeTitle(string[] subjects, string[] difficulties)
         {
@@ -347,7 +367,7 @@ namespace TriviaAttack
         {
             State = BattleState.Intro;
             currentEnemy = data;
-            if (Mode == GameMode.Survival && index > 0 && index % EnemiesPerWave == 0)
+            if (Mode == GameMode.Survival && index > 0 && index % GameRules.EnemiesPerWave == 0)
             {
                 wave++;
                 adaptive.SetAllowed(SurvivalDifficulties(wave));
@@ -366,10 +386,16 @@ namespace TriviaAttack
                 AudioManager.PlayMusic(Music.Boss);
                 AudioManager.Play(Sfx.BossAppear);
             }
+            ShowEnemyCount(data, index);
+            if (gimmicks) gimmicks.SetEnemy(data.gimmick, PerQuestionTimer);
+            // A fresh enemy gets a full timer, not the last question's leftover (Time Attack's bar is its whole
+            // run's clock, so it keeps its value).
+            if (PerQuestionTimer)
+                questionUI.SetTimer(1f, DamageFormula.SpeedBonus(0f, perks.topSpeedBonus));
             string count = enemyCount > 0 ? $" ({index + 1}/{enemyCount})" : "";
             questionUI.ShowMessage(data.isBoss
                 ? $"Boss battle! {enemy.displayName} appears!{count}"
-                : $"A wild {enemy.displayName} appears!{count}");
+                : $"A wild {enemy.displayName} appears!{count}{GimmickRules.Warning(data.gimmick, PerQuestionTimer)}");
             Vector3 spot = enemySpot.position + Vector3.up * data.RestOffset;
             yield return enemy.Enter(spot + Vector3.right * 3f, spot);   // from just off the right edge
             yield return new WaitForSeconds(0.8f);
@@ -390,13 +416,17 @@ namespace TriviaAttack
                 timerFrozen = chronoActive;   // the Chrono Crystal freezes every question against this enemy
                 questionUI.SetTimerFrozen(timerFrozen);
                 yield return Teach(Tutorial.Lesson.FirstQuestion,
-                    powerUps.isActiveAndEnabled && powerUps.SlotNames().Count > 0);
-                powerUps.SetInteractable(true);
-
+                    powerUps.isActiveAndEnabled && powerUps.SlotNames().Count > 0,
+                    powerUps.isActiveAndEnabled && powerUps.SlotNames().Contains("HealPotion"));
                 // Practice has no timer. Time Attack has one clock for the whole run instead of one per question,
                 // but the speed bonus still counts from when each question appears.
                 bool timed = Mode != GameMode.Practice;
-                bool perQuestion = timed && Mode != GameMode.TimeAttack;
+                bool perQuestion = PerQuestionTimer;
+                if (gimmicks)
+                    gimmicks.BeginQuestion(currentEnemy.gimmick,
+                        perQuestion ? QuestionSeconds * GimmickRules.RevealShare : GimmickRules.UntimedRevealSeconds);
+                powerUps.SetInteractable(true);
+
                 if (perQuestion) lastTick = -1;
                 while (chosen < 0 && !skipRequested && starfall == null && !TimeUp && (!perQuestion || elapsed < QuestionSeconds))
                 {
@@ -407,7 +437,7 @@ namespace TriviaAttack
                         if (Mode == GameMode.TimeAttack)
                         {
                             clockLeft = Mathf.Max(0f, clockLeft - Time.deltaTime);
-                            questionUI.SetTimer(clockLeft / timeAttackSeconds, DamageFormula.SpeedBonus(used, perks.topSpeedBonus));
+                            questionUI.SetTimer(clockLeft / GameRules.TimeAttackSeconds, DamageFormula.SpeedBonus(used, perks.topSpeedBonus));
                             questionUI.SetClock(clockLeft);
                         }
                         else
@@ -417,6 +447,7 @@ namespace TriviaAttack
                     yield return null;
                 }
                 powerUps.SetInteractable(false);
+                if (gimmicks) gimmicks.EndQuestion();
                 if (starfall != null)
                 {
                     yield return Starfall();   // like Skip, the question doesn't count
@@ -429,7 +460,7 @@ namespace TriviaAttack
                     // The run ended mid-question: show its answer, but it doesn't count as answered.
                     pauseMenu.SetLastQuestion(current);
                     questionUI.Reveal(current.answer, -1, $"Time's up! {current.explanation}");
-                    yield return new WaitForSeconds(readSeconds);
+                    yield return ReadPause(current.explanation);
                     break;
                 }
 
@@ -446,9 +477,39 @@ namespace TriviaAttack
                 if (player.IsDead) break;
                 yield return Teach(chosen == current.answer ? Tutorial.Lesson.FirstHit : Tutorial.Lesson.FirstMiss);
                 if (Mode == GameMode.Practice) yield return WaitForNext();
-                else yield return new WaitForSeconds(Mode == GameMode.TimeAttack ? timeAttackReadSeconds : readSeconds);
+                else yield return ReadPause(current.explanation);
             }
         }
+
+        /// <summary>
+        /// Keeps the answer and explanation up for long enough to read: readSeconds at least, more for long
+        /// explanations (secondsPerWord), up to maxReadSeconds. Time Attack keeps its short fixed pause. Space,
+        /// Enter or a click/tap moves on sooner.
+        /// </summary>
+        IEnumerator ReadPause(string explanation)
+        {
+            if (Mode == GameMode.TimeAttack)
+            {
+                yield return new WaitForSeconds(timeAttackReadSeconds);
+                yield break;
+            }
+            int words = string.IsNullOrEmpty(explanation)
+                ? 0 : explanation.Split((char[])null, System.StringSplitOptions.RemoveEmptyEntries).Length;
+            float seconds = Mathf.Clamp(words * secondsPerWord, readSeconds, Mathf.Max(readSeconds, maxReadSeconds));
+            // A short grace period, so the click or key press that answered can't skip the explanation too.
+            const float grace = 0.4f;
+            for (float t = 0f; t < seconds; t += Time.deltaTime)
+            {
+                if (t > grace && !pauseMenu.IsPaused && ContinuePressed()) yield break;
+                yield return null;
+            }
+        }
+
+        static bool ContinuePressed() =>
+            (Keyboard.current != null && (Keyboard.current.spaceKey.wasPressedThisFrame ||
+                                          Keyboard.current.enterKey.wasPressedThisFrame ||
+                                          Keyboard.current.numpadEnterKey.wasPressedThisFrame)) ||
+            (Pointer.current != null && Pointer.current.press.wasPressedThisFrame);
 
         /// <summary>Ticks once per second in the last `from` seconds, higher as time runs out.</summary>
         void TickTimer(float secondsLeft, int from)
@@ -490,6 +551,9 @@ namespace TriviaAttack
                 score += damage;
                 ShowScore();
             }
+
+            // A fast answer (the top speed bonus) or the Mega Pencil lands with a bigger, gold damage number.
+            if (feel) feel.EmphasiseNextHit(mega || (Mode != GameMode.Practice && elapsed / QuestionSeconds < 1f / 3f));
 
             if (mega)
             {
@@ -534,10 +598,10 @@ namespace TriviaAttack
             if (keepCombo) lead += " The Combo Charm keeps your combo.";
             if (Mode == GameMode.TimeAttack)
             {
-                clockLeft = Mathf.Max(0f, clockLeft - wrongAnswerPenalty);
-                questionUI.SetTimer(clockLeft / timeAttackSeconds, DamageFormula.SpeedBonus(0f));
+                clockLeft = Mathf.Max(0f, clockLeft - GameRules.WrongAnswerPenalty);
+                questionUI.SetTimer(clockLeft / GameRules.TimeAttackSeconds, DamageFormula.SpeedBonus(0f));
                 questionUI.SetClock(clockLeft);
-                lead += $" -{wrongAnswerPenalty:0} s.";
+                lead += $" -{GameRules.WrongAnswerPenalty:0} s.";
             }
             questionUI.Reveal(current.answer, chosen, $"{lead} {current.explanation}");
             State = BattleState.EnemyTurn;
@@ -550,15 +614,17 @@ namespace TriviaAttack
                 yield return new WaitWhile(() => enemy.IsReacting);
             }
             RefreshArmed();
+            if (currentEnemy.gimmick == EnemyGimmick.Regenerate && !enemy.IsDead) Regrow();
 
             if (player.IsDead)
             {
-                // The cheaper revive goes first: Extra Life (half HP), then the Phoenix Feather (full HP).
+                // The cheaper revive goes first: Extra Life (half HP), then the Phoenix Feather (full HP: max HP, which
+                // the badges can raise above its value of 100).
                 var revive = powerUps.Take(PowerUpEffect.ExtraLife) ?? powerUps.Take(PowerUpEffect.Phoenix);
                 if (revive != null)
                 {
                     yield return new WaitForSeconds(0.5f);
-                    player.Revive(Mathf.RoundToInt(revive.value));
+                    player.Revive(revive.effect == PowerUpEffect.Phoenix ? player.maxHealth : Mathf.RoundToInt(revive.value));
                     if (revive.effect == PowerUpEffect.Phoenix)
                     {
                         enemyStreak = 0;   // reborn from the flames: the enemy's combo is gone too
@@ -567,6 +633,15 @@ namespace TriviaAttack
                     powerUps.Flash($"{revive.ColouredName}! Quill is back with {player.Health} HP.", 3f);
                 }
             }
+        }
+
+        /// <summary>The Red Slime's gimmick: a miss lets it regrow some HP (levelled in Survival like its other stats).</summary>
+        void Regrow()
+        {
+            int healed = enemy.Heal(DamageFormula.LevelledDamage(GimmickRules.RegenerateHealth, Mode == GameMode.Survival ? wave : 1));
+            if (healed <= 0) return;
+            if (feel) feel.ShowHeal(enemy, healed);
+            if (gimmicks) gimmicks.PlayRegen(enemy.transform.position + Vector3.up * (0.25f * currentEnemy.scale), currentEnemy.scale);
         }
 
         /// <summary>
@@ -600,9 +675,15 @@ namespace TriviaAttack
         {
             int seconds = Mathf.RoundToInt(Time.time - runStart);
             State = won ? BattleState.Victory : BattleState.Defeat;
+            if (gimmicks) gimmicks.EndQuestion();
+            // A pause pressed on the frame the battle ended: wait for Resume, since the pause menu (and its Esc) is
+            // switched off from here on.
+            while (pauseMenu.IsPaused) yield return null;
             pauseMenu.enabled = false;
             pauseMenu.pauseButton.interactable = false;
             if (won) player.Celebrate();
+            // A cleared stage or Boss Rush is a moment: a flash and confetti. (A new record gets its own in ShowHighScore.)
+            if (won && feel && (Mode == GameMode.Adventure || Mode == GameMode.BossRush)) feel.Celebrate();
             // Practice and Time Attack always end well; Survival always ends with Quill down.
             AudioManager.StopMusic();
             AudioManager.Play(won || Mode == GameMode.Practice ? Sfx.Victory : Sfx.Defeat);
@@ -632,8 +713,9 @@ namespace TriviaAttack
                 yield break;
             }
 
-            // One star for clearing, one for 80%+ accuracy, one for finishing with half HP or more.
-            int stars = won ? 1 + (accuracy >= 80 ? 1 : 0) + (player.Health * 2 >= player.maxHealth ? 1 : 0) : 0;
+            // One star for clearing, one for 80%+ accuracy (exact, not the rounded % shown), one for half HP or more.
+            int stars = won ? 1 + (GameRules.EarnsAccuracyStar(correct, answered) ? 1 : 0) +
+                              (player.Health * 2 >= player.maxHealth ? 1 : 0) : 0;
             coinsEarned += 10 * stars + (won ? perks.stageCoins : 0);   // Perfect Attendance adds to every clear
             save.coins += coinsEarned;
             save.stats.coinsEarned += coinsEarned;
@@ -663,6 +745,7 @@ namespace TriviaAttack
             bool timeAttack = Mode == GameMode.TimeAttack;
             string key = BattleSetup.ScoreKey(Mode, BattleSetup.Subjects);
             bool record = save.RecordScore(key, timeAttack ? score : defeated);
+            if (record && feel) feel.Celebrate();
             save.coins += coinsEarned;
             save.stats.coinsEarned += coinsEarned;
             if (!timeAttack) save.stats.bestSurvivalWave = Mathf.Max(save.stats.bestSurvivalWave, wave);
@@ -690,8 +773,8 @@ namespace TriviaAttack
 
             int best = save.BestScore(key);
             string title = !won ? "Defeated..." : record ? "New best time!" : "Boss Rush clear!";
-            string timeLine = $"Bosses {defeated}/{enemyCount}" + (won ? $"   Time {Clock(seconds)}" : "") +
-                (best > 0 ? $"   Best {Clock(best)}" : "");
+            string timeLine = $"Bosses {defeated}/{enemyCount}" + (won ? $"   Time {GameRules.Clock(seconds)}" : "") +
+                (best > 0 ? $"   Best {GameRules.Clock(best)}" : "");
             result.Show(title, -1, $"{timeLine}\n{answers}\n" +
                 $"HP left {player.Health}/{player.maxHealth}   Coins +{coinsEarned} (total {save.coins})",
                 canContinue: false, canGraduate: false);
@@ -699,9 +782,6 @@ namespace TriviaAttack
 
         /// <summary>Awards the Honours badges now earned (BadgeToast announces each); the caller saves.</summary>
         void AwardBadges() => Badges.CheckNew(save, campaign);
-
-        /// <summary>Seconds as m:ss.</summary>
-        public static string Clock(int seconds) => $"{seconds / 60}:{seconds % 60:00}";
 
         void UsePowerUp(int slot)
         {
@@ -719,11 +799,9 @@ namespace TriviaAttack
         {
             switch (powerUp.effect)
             {
-                case PowerUpEffect.Heal:   // Heal Potion +30, Mega Potion +100 (full)
+                case PowerUpEffect.Heal:   // Heal Potion +30, Mega Potion full
                     if (player.Health >= player.maxHealth) return Refuse("HP is already full.");
-                    int before = player.Health;
-                    player.Heal(Mathf.RoundToInt(powerUp.value));
-                    powerUps.Flash($"+{player.Health - before} HP");
+                    powerUps.Flash($"+{player.Heal(HealAmount(powerUp))} HP");
                     return true;
                 case PowerUpEffect.Shield:
                     if (player.Shielded) return Refuse("The shield is already up.");
@@ -788,6 +866,13 @@ namespace TriviaAttack
             }
         }
 
+        /// <summary>
+        /// HP a Heal power-up gives: its value, or all of max HP for one of PowerUpData.FullHeal or more (the Mega
+        /// Potion "heals you completely", also when the badges raise max HP above 100).
+        /// </summary>
+        int HealAmount(PowerUpData powerUp) =>
+            powerUp.value >= PowerUpData.FullHeal ? player.maxHealth : Mathf.RoundToInt(powerUp.value);
+
         bool Refuse(string reason)
         {
             AudioManager.Play(Sfx.Wrong, 1.3f, 0.5f);   // a short, soft "no"
@@ -812,39 +897,63 @@ namespace TriviaAttack
             powerUps.SetArmed(string.Join("   ", parts));
         }
 
+        /// <summary>
+        /// Keeps the stage's goal on screen: "Enemy 2/3" (a boss says "Boss") while a wave or Boss Rush has a known
+        /// length. The endless modes have no count to show (Survival has its wave on the status line), so the plate
+        /// stays hidden there.
+        /// </summary>
+        void ShowEnemyCount(EnemyData data, int index)
+        {
+            if (!enemyCounter) return;
+            var plate = enemyCounter.transform.parent.gameObject;
+            plate.SetActive(enemyCount > 0);
+            if (enemyCount > 0) enemyCounter.text = $"{(data.isBoss ? "Boss" : "Enemy")} {index + 1}/{enemyCount}";
+        }
+
         /// <summary>Hooked to the result panel's Retry button: the same stage or mode again.</summary>
-        public void Retry() => SceneManager.LoadScene(SceneNames.Battle);
+        public void Retry() => SceneFader.Load(SceneNames.Battle);
 
         /// <summary>Hooked to the result panel's Next button.</summary>
         public void NextStage()
         {
+            if (SceneFader.Busy) return;   // a fade already set up the next scene
             BattleSetup.Stage = campaign.NextStage(Stage);
             Retry();
         }
 
         /// <summary>Hooked to the result panel's Map / Menu button: the world map in Adventure, else the main menu.</summary>
-        public void Leave() => SceneManager.LoadScene(Mode == GameMode.Adventure ? SceneNames.WorldMap : SceneNames.MainMenu);
+        public void Leave() => SceneFader.Load(Mode == GameMode.Adventure ? SceneNames.WorldMap : SceneNames.MainMenu);
 
         /// <summary>Hooked to the Graduate! button shown after a world's boss: that world's graduation.</summary>
         public void Graduate()
         {
+            if (SceneFader.Busy) return;   // a fade already set up the next scene
             GraduationScreen.World = campaign.WorldIndexOf(Stage);
-            SceneManager.LoadScene(SceneNames.Graduation);
+            SceneFader.Load(SceneNames.Graduation);
         }
 
         /// <summary>
         /// Hooked to the pause menu's Quit button. Practice and Survival end with their summary (Survival keeps its
-        /// count); an Adventure stage, Time Attack or Boss Rush run is abandoned (nothing from it is saved).
+        /// count); an Adventure stage, Time Attack or Boss Rush run is abandoned: no stars, coins or score, but the
+        /// power-up slots are saved as they are, as after a defeat, so quitting a lost battle can't win back the
+        /// power-ups spent in it. The answers so far (stats, asked questions) are saved in every mode.
         /// </summary>
         public void Quit()
         {
+            if (SceneFader.Busy) return;   // already leaving
             pauseMenu.Resume();
             if (Mode != GameMode.Practice && Mode != GameMode.Survival)
             {
+                if (Mode == GameMode.Adventure || Mode == GameMode.BossRush) save.powerUps = powerUps.SlotNames();
+                SaveSystem.Save();
                 Leave();
                 return;
             }
+            // The summary comes next: stop the battle where it is, mid-attack included.
             StopAllCoroutines();
+            player.Interrupt();
+            enemy.Interrupt();
+            if (gimmicks) gimmicks.EndQuestion();
             nextButton.gameObject.SetActive(false);
             StartCoroutine(Finish(won: false));
         }

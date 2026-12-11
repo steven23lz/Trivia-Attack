@@ -107,7 +107,8 @@ namespace TriviaAttack
         public StageData FirstUnclearedStage(SaveData save)
         {
             var stages = Stages;
-            return stages.FirstOrDefault(s => save.StarsFor(s.name) == 0) ?? stages[stages.Length - 1];
+            var uncleared = stages.FirstOrDefault(s => save.StarsFor(s.name) == 0);
+            return uncleared ? uncleared : stages[stages.Length - 1];   // Unity's null check, not ??
         }
     }
 }

@@ -18,8 +18,9 @@ namespace TriviaAttack
         public GameObject overlay;
         public TMP_Text lastQuestionText;
         public SettingsPanel settings;
-        [Tooltip("The question panel, made invisible while paused.")]
-        public CanvasGroup hiddenWhilePaused;
+        [Tooltip("Made invisible while paused: the question panel (no free thinking time) and the power-up slots, " +
+                 "whose bright tier colours showed through the dimmer.")]
+        public CanvasGroup[] hiddenWhilePaused = new CanvasGroup[0];
 
         public bool IsPaused { get; private set; }
 
@@ -34,6 +35,7 @@ namespace TriviaAttack
         void Update()
         {
             if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
+            if (SceneFader.Busy) return;   // leaving (or just arrived): pausing now would fight the fade's time scale
             if (settings.IsOpen) settings.Close();
             else if (IsPaused) Resume();
             else Pause();
@@ -55,7 +57,7 @@ namespace TriviaAttack
             IsPaused = true;
             Time.timeScale = 0f;
             AudioManager.Duck(true);
-            hiddenWhilePaused.alpha = 0f;
+            SetHidden(true);
             lastQuestionText.text = last == null
                 ? "Answer a question and its solution will show here."
                 : $"<b>Last question</b>\n{last.question}\n<color=#2e7d32>Answer: {last.choices[last.answer]}</color>\n{last.explanation}";
@@ -68,9 +70,15 @@ namespace TriviaAttack
             IsPaused = false;
             Time.timeScale = 1f;
             AudioManager.Duck(false);
-            hiddenWhilePaused.alpha = 1f;
+            SetHidden(false);
             overlay.SetActive(false);
             settings.Close();
+        }
+
+        void SetHidden(bool hidden)
+        {
+            foreach (var group in hiddenWhilePaused)
+                if (group) group.alpha = hidden ? 0f : 1f;
         }
 
         /// <summary>Hooked to the Settings button.</summary>

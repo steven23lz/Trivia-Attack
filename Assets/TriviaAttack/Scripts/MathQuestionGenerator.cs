@@ -39,8 +39,9 @@ namespace TriviaAttack
         static Question Subtraction()
         {
             int a = Random.Range(40, 100), b = Random.Range(11, a - 9), difference = a - b;
+            string hint = b % 10 == 0 ? $"Count back {b / 10} tens." : $"Take away {b / 10 * 10} first, then {b % 10}.";
             return Make($"What is {a} - {b}?", difference, new[] { difference + 1, difference - 1, difference + 10, difference - 10 },
-                $"Take away {b / 10 * 10} first, then {b % 10}.",
+                hint,
                 $"{a} - {b} = {difference}. Check: {difference} + {b} = {a}.");
         }
 
@@ -54,7 +55,9 @@ namespace TriviaAttack
 
         static Question TwoDigitTimesOneDigit()
         {
-            int a = Random.Range(12, 50), b = Random.Range(3, 10), product = a * b;
+            int a = Random.Range(12, 50);
+            if (a % 10 == 0) a++;   // 20, 30 or 40 would make "Split 20 into 20 and 0"
+            int b = Random.Range(3, 10), product = a * b;
             int tens = a / 10 * 10, ones = a % 10;
             return Make($"What is {a} × {b}?", product, new[] { product + b, product - b, product + 10, tens * b + ones },
                 $"Split {a} into {tens} and {ones}.",

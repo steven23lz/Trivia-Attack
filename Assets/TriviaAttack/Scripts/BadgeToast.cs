@@ -16,10 +16,17 @@ namespace TriviaAttack
         const float Hidden = 34f, Shown = -4f;   // the panel's top edge, in reference pixels from the screen's top
         const float HoldSeconds = 2.6f;
 
-        readonly Queue<Badge> queue = new Queue<Badge>();
+        /// <summary>One pop-up: a small gold line over a big white one, with an optional icon.</summary>
+        struct Notice
+        {
+            public string label, name;
+            public Sprite icon;
+        }
+
+        readonly Queue<Notice> queue = new Queue<Notice>();
         RectTransform panel;
         Image icon;
-        TMP_Text badgeName;
+        TMP_Text label, badgeName;
         bool showing;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -33,14 +40,29 @@ namespace TriviaAttack
         void Awake()
         {
             BuildUI();
-            Badges.BadgeEarned += Enqueue;
+            Badges.BadgeEarned += OnBadgeEarned;
+            SaveSystem.SaveFailed += OnSaveFailed;
         }
 
-        void OnDestroy() => Badges.BadgeEarned -= Enqueue;
-
-        void Enqueue(Badge badge)
+        void OnDestroy()
         {
-            queue.Enqueue(badge);
+            Badges.BadgeEarned -= OnBadgeEarned;
+            SaveSystem.SaveFailed -= OnSaveFailed;
+        }
+
+        void OnBadgeEarned(Badge badge) => Enqueue(new Notice
+        {
+            label = "Honour earned!",
+            name = badge.name,
+            icon = BadgeCatalog.Instance ? BadgeCatalog.Instance.Icon(badge.id) : null,
+        });
+
+        /// <summary>The game couldn't write its save (a full disk, a locked file): say so rather than fail silently.</summary>
+        void OnSaveFailed() => Enqueue(new Notice { label = "Couldn't save the game", name = "Is the storage full?" });
+
+        void Enqueue(Notice notice)
+        {
+            queue.Enqueue(notice);
             if (!showing) StartCoroutine(ShowAll());
         }
 
@@ -49,11 +71,12 @@ namespace TriviaAttack
             showing = true;
             while (queue.Count > 0)
             {
-                var badge = queue.Dequeue();
-                icon.sprite = BadgeCatalog.Instance ? BadgeCatalog.Instance.Icon(badge.id) : null;
+                var notice = queue.Dequeue();
+                icon.sprite = notice.icon;
                 icon.enabled = icon.sprite != null;
-                badgeName.text = badge.name;
-                AudioManager.Play(Sfx.PowerUpGet);
+                label.text = notice.label;
+                badgeName.text = notice.name;
+                AudioManager.Play(notice.icon ? Sfx.PowerUpGet : Sfx.Wrong);
                 yield return Slide(Hidden, Shown, 0.3f);
                 yield return new WaitForSecondsRealtime(HoldSeconds);
                 yield return Slide(Shown, Hidden, 0.3f);
@@ -114,7 +137,7 @@ namespace TriviaAttack
             iconRect.anchoredPosition = new Vector2(5f, 0f);
             iconRect.sizeDelta = new Vector2(22f, 26f);
 
-            Text("Label", "Honour earned!", 6f, new Color32(255, 206, 58, 255), new Vector2(32f, -5f), new Vector2(112f, 8f));
+            label = Text("Label", "Honour earned!", 6f, new Color32(255, 206, 58, 255), new Vector2(32f, -5f), new Vector2(112f, 8f));
             badgeName = Text("Name", "Math Genius", 10f, Color.white, new Vector2(32f, -12f), new Vector2(112f, 13f));
         }
 

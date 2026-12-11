@@ -3,7 +3,6 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace TriviaAttack
@@ -62,7 +61,11 @@ namespace TriviaAttack
             nextWorldButton.onClick.AddListener(() => ShowWorld(world + 1, null));
             shop.Changed += Refresh;
 
-            var start = BattleSetup.Stage != null ? BattleSetup.Stage : campaign.FirstUnclearedStage(save);
+            // The last stage played, unless it is locked (BattleSetup can outlive Reset Progress or a damaged save):
+            // the map would open on a world of padlocks.
+            var start = BattleSetup.Stage != null && campaign.IsUnlocked(BattleSetup.Stage, save)
+                ? BattleSetup.Stage
+                : campaign.FirstUnclearedStage(save);
             ShowWorld(Mathf.Max(0, campaign.WorldIndexOf(start)), start);
         }
 
@@ -97,8 +100,13 @@ namespace TriviaAttack
             }
             Refresh();
 
-            if (stage == null || System.Array.IndexOf(shown.stages, stage) < 0)
-                stage = shown.stages.FirstOrDefault(s => save.StarsFor(s.name) == 0 && campaign.IsUnlocked(s, save)) ?? shown.stages[0];
+            // The asked-for stage only if it is in this world and open (BattleSetup can still name a stage played
+            // before Reset Progress, which is locked again).
+            if (stage == null || System.Array.IndexOf(shown.stages, stage) < 0 || !campaign.IsUnlocked(stage, save))
+            {
+                stage = shown.stages.FirstOrDefault(s => save.StarsFor(s.name) == 0 && campaign.IsUnlocked(s, save));
+                if (!stage) stage = shown.stages[0];   // Unity's null check, not ??
+            }
             Select(System.Array.IndexOf(shown.stages, stage), walkThere: false);
         }
 
@@ -134,7 +142,7 @@ namespace TriviaAttack
 
             var enemies = stage.wave.GroupBy(e => e.displayName)
                 .Select(g => g.Count() > 1 ? $"{g.Key} ×{g.Count()}" : g.Key);
-            string subjects = string.Join(", ", stage.subjects.Select(Capitalise));
+            string subjects = string.Join(", ", stage.subjects.Select(GameRules.Title));
             string difficulties = string.Join(", ", stage.difficulties);
             stageDetails.text = $"{string.Join(", ", enemies)}\n{subjects} · {difficulties}";
 
@@ -169,18 +177,19 @@ namespace TriviaAttack
             walk = null;
         }
 
-        static string Capitalise(string word) => char.ToUpper(word[0]) + word.Substring(1);
-
         /// <summary>Hooked to the Play button.</summary>
         public void PlaySelected()
         {
+            if (SceneFader.Busy) return;   // a fade already set up the next scene
+            var stage = WorldStages[selected];
+            if (!campaign.IsUnlocked(stage, save)) return;   // only reachable through a stale selection; locked stays locked
             BattleSetup.Mode = GameMode.Adventure;
-            BattleSetup.Stage = WorldStages[selected];
-            SceneManager.LoadScene(SceneNames.Battle);
+            BattleSetup.Stage = stage;
+            SceneFader.Load(SceneNames.Battle);
         }
 
         /// <summary>Hooked to the Menu button.</summary>
-        public void OpenMenu() => SceneManager.LoadScene(SceneNames.MainMenu);
+        public void OpenMenu() => SceneFader.Load(SceneNames.MainMenu);
 
         /// <summary>Hooked to the Shop button.</summary>
         public void OpenShop() => shop.Open();
@@ -188,8 +197,9 @@ namespace TriviaAttack
         /// <summary>Hooked to the Graduation button: the shown world's ceremony again.</summary>
         public void OpenGraduation()
         {
+            if (SceneFader.Busy) return;   // a fade already set up the next scene
             GraduationScreen.World = world;
-            SceneManager.LoadScene(SceneNames.Graduation);
+            SceneFader.Load(SceneNames.Graduation);
         }
     }
 }

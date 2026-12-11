@@ -1,0 +1,308 @@
+fileFormatVersion: 2
+guid: 3ebb8b410e4ae714fada5f35913a4920
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1600426635707077837
+    second: vfx_ghost_fog_clear_5f_0
+  - first:
+      213: 6021267927270735645
+    second: vfx_ghost_fog_clear_5f_1
+  - first:
+      213: 2610127366802150303
+    second: vfx_ghost_fog_clear_5f_2
+  - first:
+      213: 7804022222619984595
+    second: vfx_ghost_fog_clear_5f_3
+  - first:
+      213: -6373216465547971702
+    second: vfx_ghost_fog_clear_5f_4
+  - first:
+      213: -1293399403622871170
+    second: vfx_ghost_fog_clear_5f_5
+  - first:
+      213: 3817685943373447471
+    second: vfx_ghost_fog_clear_5f_6
+  - first:
+      213: -2139751900393453709
+    second: vfx_ghost_fog_clear_5f_7
+  - first:
+      213: -8069072642830781090
+    second: vfx_ghost_fog_clear_5f_8
+  - first:
+      213: -3600312617726924117
+    second: vfx_ghost_fog_clear_5f_9
+  - first:
+      213: 2877073626796925348
+    second: vfx_ghost_fog_clear_5f_10
+  - first:
+      213: -2596438500514532046
+    second: vfx_ghost_fog_clear_5f_11
+  - first:
+      213: -958980649605402398
+    second: vfx_ghost_fog_clear_5f_12
+  - first:
+      213: 8241677236576595890
+    second: vfx_ghost_fog_clear_5f_13
+  - first:
+      213: 4915581959640741034
+    second: vfx_ghost_fog_clear_5f_14
+  - first:
+      213: -8912381239443402397
+    second: vfx_ghost_fog_clear_5f_15
+  - first:
+      213: 6184135868949212302
+    second: vfx_ghost_fog_clear_5f_16
+  - first:
+      213: 2979237053832189761
+    second: vfx_ghost_fog_clear_5f_17
+  - first:
+      213: -6782071260377708619
+    second: vfx_ghost_fog_clear_5f_18
+  - first:
+      213: 2552803592463192865
+    second: vfx_ghost_fog_clear_5f_19
+  - first:
+      213: -485843766809586243
+    second: vfx_ghost_fog_clear_5f_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: vfx_ghost_fog_clear_5f_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 146
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b2b9944742ac9e0800000000000000
+      internalID: -1600426635707077837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ghost_fog_clear_5f_1
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 0
+        width: 146
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1fbc6e1747df8350800000000000000
+      internalID: 6021267927270735645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ghost_fog_clear_5f_2
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 0
+        width: 146
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9394c4d209093420800000000000000
+      internalID: 2610127366802150303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ghost_fog_clear_5f_3
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 0
+        width: 146
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d2c48e2dd47d4c60800000000000000
+      internalID: 7804022222619984595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ghost_fog_clear_5f_4
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 0
+        width: 146
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a83b75e2469cd87a0800000000000000
+      internalID: -6373216465547971702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: daa85fac8c35c2b47b40ec45b1e9bdd9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      vfx_ghost_fog_clear_5f_0: -1600426635707077837
+      vfx_ghost_fog_clear_5f_1: 6021267927270735645
+      vfx_ghost_fog_clear_5f_2: 2610127366802150303
+      vfx_ghost_fog_clear_5f_3: 7804022222619984595
+      vfx_ghost_fog_clear_5f_4: -6373216465547971702
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

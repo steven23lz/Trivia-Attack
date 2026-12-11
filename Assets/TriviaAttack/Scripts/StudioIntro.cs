@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace TriviaAttack
 {
@@ -64,7 +63,7 @@ namespace TriviaAttack
                 if (skipped) break;
                 yield return null;
             }
-            SceneManager.LoadScene(SceneNames.MainMenu);
+            SceneFader.Load(SceneNames.MainMenu);
         }
     }
 }

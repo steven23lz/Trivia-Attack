@@ -23,9 +23,12 @@ namespace TriviaAttack
             ? "timeattack:" + (subjects.Length == 1 ? subjects[0] : "mixed")
             : mode.ToString().ToLowerInvariant();
 
-        // Domain reload is disabled, so reset on every Play; opening Battle directly then plays Adventure.
+        /// <summary>
+        /// Back to the defaults: Adventure's first uncleared stage. On every Play (domain reload is disabled, so opening
+        /// Battle directly then plays Adventure) and after Reset Progress.
+        /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics()
+        public static void Clear()
         {
             Mode = GameMode.Adventure;
             Stage = null;
